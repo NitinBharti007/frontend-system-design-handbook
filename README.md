@@ -1,0 +1,58 @@
+# Frontend System Design Handbook
+
+A practical learning handbook by Nitin Bharti: design, build, measure, explain and improve frontend systems using React and TypeScript. This repository contains documentation only. No application, dependencies, hosted demo or deployment is included.
+
+## How to use this handbook
+
+Start with a requirement, draw the architecture, decide ownership and contracts, implement a thin working slice manually in a separate project, test failures, measure results, and record why the design was chosen. Learn the underlying mechanism before relying on a library. The goal is to be able to design and defend trade-offs in an interview and a real project, not just memorize terminology.
+
+## Twelve learning pillars
+
+| # | Pillar | Knowledge status | Practical evidence |
+| --- | --- | --- | --- |
+| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Studied; assessed (see progress) | Pending verification |
+| 02 | [Application Architecture](pillars/02-application-architecture/README.md) | Studied; assessed (see progress) | Pending verification |
+| 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Studied; assessed (see progress) | Pending verification |
+| 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Studied; assessed (see progress) | Pending verification |
+| 05 | [API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned | Pending verification |
+| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/README.md) | Planned | Pending verification |
+| 07 | [Browser and Rendering Architecture](pillars/07-browser-and-rendering/README.md) | Planned | Pending verification |
+| 08 | [Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/README.md) | Planned | Pending verification |
+| 09 | [Security, Authentication and Authorization](pillars/09-security-authentication-authorization/README.md) | Planned | Pending verification |
+| 10 | [Reliability, Real-Time and Offline Systems](pillars/10-reliability-realtime-offline/README.md) | Planned | Pending verification |
+| 11 | [Accessibility, Localization and UX](pillars/11-accessibility-localization-ux/README.md) | Planned | Pending verification |
+| 12 | [Testing, Production and Advanced Architecture](pillars/12-testing-production-advanced-architecture/README.md) | Planned | Pending verification |
+
+## Project: TaskSpace
+
+TaskSpace is a **proposed** multi-user project and task management application. It will be developed separately from this handbook. Start with a small vertical slice before adding collaboration, offline behavior or advanced features.
+
+- [Project overview](project/README.md)
+- [Requirements and acceptance criteria](project/requirements.md)
+- [Capacity estimation](project/capacity-estimation.md)
+- [Architecture](project/architecture.md)
+- [Data model](project/data-model.md)
+- [API contracts](project/api-contracts.md)
+- [State ownership](project/state-ownership.md)
+- [Engineering decisions (ADRs)](project/engineering-decisions.md)
+- [Performance evidence report](project/performance-report.md)
+- [Testing strategy](project/testing-strategy.md)
+
+## Practical learning and revision
+
+- [Progress and assessment record](PROGRESS.md)
+- [Engineering labs](engineering-labs/README.md)
+- [System design case studies](case-studies/README.md)
+- [Quick revision](revision/README.md)
+- [Capacity formulas](revision/formulas.md)
+- [Decision-making guide](revision/architecture-cheatsheet.md)
+- [Common mistakes](revision/common-mistakes.md)
+- [Interview questions](revision/interview-questions.md)
+- [Original curriculum coverage map](CURRICULUM-MAP.md)
+
+## Evidence standard
+
+Every pillar should ultimately contain: problem, requirements, design diagram, TypeScript examples, alternatives and trade-offs, failure handling, a manual exercise, tests or measurements, and an interview explanation. Record actual evidence links in `PROGRESS.md` after completing work. Notes, illustrative code and guided assessment scores do **not** establish independent implementation or production readiness.
+
+The learning target is **5 January 2027** for core practical coverage and a working TaskSpace slice; advanced topics may require additional practice. TypeScript continues in parallel.
+

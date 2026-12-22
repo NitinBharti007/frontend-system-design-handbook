@@ -6,13 +6,13 @@ A practical learning handbook by Nitin Bharti: design, build, measure, explain a
 
 Start with a requirement, draw the architecture, decide ownership and contracts, implement a thin working slice manually in a separate project, test failures, measure results, and record why the design was chosen. Learn the underlying mechanism before relying on a library. The goal is to be able to design and defend trade-offs in an interview and a real project, not just memorize terminology.
 
-**Fresh start: 0/12 pillars complete.** All assessment scores reset; earlier notes remain only as optional study references.
+**Fresh start: 0/12 pillars complete.** Pillar 1 learning is **in progress**: 8 guided exercises passed through storage estimation (3F); storage growth (3G) is next. No new independent pillar assessments or TaskSpace implementation have been verified. Earlier notes remain optional study references.
 
 ## Twelve learning pillars
 
 | # | Pillar | Knowledge status | Practical evidence |
 | --- | --- | --- | --- |
-| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Not started | Not started |
+| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | In progress — 8 guided exercises passed; 3G next | Not started |
 | 02 | [Application Architecture](pillars/02-application-architecture/README.md) | Not started | Not started |
 | 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Not started | Not started |
 | 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Not started | Not started |

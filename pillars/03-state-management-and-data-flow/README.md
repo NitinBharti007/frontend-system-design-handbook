@@ -1,6 +1,6 @@
 # 03 — State Management and Data Flow
 
-**Status:** studied in original Chapter 4. Independent TaskSpace implementation pending. [Progress](../../PROGRESS.md)
+**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
 
 ## 1. Start with ownership, not a store
 

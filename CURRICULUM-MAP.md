@@ -4,11 +4,11 @@ This condensed learning path is based on the earlier comparison with Nitin's [Fr
 
 | Original chapter | Topic (summary) | Primary pillar | Status |
 | --- | --- | --- | --- |
-| 19.01 | Introduction to Frontend System Design | [1. Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Studied in original lessons |
-| 19.02 | Requirements, Constraints and Capacity Estimation | [1. Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Studied in original lessons |
-| 19.03 | Application Architecture and Boundaries | [2. Application Architecture](pillars/02-application-architecture/README.md) | Studied in original lessons |
-| 19.04 | State Ownership and Client Data Flow | [3. State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Studied in original lessons |
-| 19.05 | Data Modeling, Normalization and Contracts | [4. Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Studied in original lessons |
+| 19.01 | Introduction to Frontend System Design | [1. Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Not started (reference notes available) |
+| 19.02 | Requirements, Constraints and Capacity Estimation | [1. Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Not started (reference notes available) |
+| 19.03 | Application Architecture and Boundaries | [2. Application Architecture](pillars/02-application-architecture/README.md) | Not started (reference notes available) |
+| 19.04 | State Ownership and Client Data Flow | [3. State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Not started (reference notes available) |
+| 19.05 | Data Modeling, Normalization and Contracts | [4. Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Not started (reference notes available) |
 | 19.06 | API Design and Client–Server Integration | [5. API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned |
 | 19.07 | Fetching, Concurrency and Resilience | [5. API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned |
 | 19.08 | Caching and Invalidation | [8. Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/README.md) | Planned |
@@ -45,4 +45,4 @@ This condensed learning path is based on the earlier comparison with Nitin's [Fr
 
 Case studies 25–31 and 33–37 remain distinct [practice designs](case-studies/README.md), not necessarily TaskSpace features. Browser interoperability, embedded safety, accessibility, files/media, internationalization, search, offline and advanced architecture need focused labs even if the core project does not need every feature.
 
-The previous five chapter assessments are recorded in [PROGRESS.md](PROGRESS.md). The current target is practical baseline competence before 6 January 2027, with additional depth after that as necessary.
+The new learning tracker starts at zero; previous chapter assessments are not counted. See [PROGRESS.md](PROGRESS.md). The current target is practical baseline competence before 6 January 2027, with additional depth after that as necessary.

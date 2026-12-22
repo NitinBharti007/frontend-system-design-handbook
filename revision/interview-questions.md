@@ -1,6 +1,6 @@
 # Interview questions
 
-## Studied concepts — concise model answers
+## Reference concepts — concise model answers (not yet verified in the fresh-start track)
 
 **1. What is frontend system design?** Organize UI, rendering, state, communication and reliability around requirements and trade-offs; define what frontend owns and what backend guarantees.
 
@@ -61,4 +61,4 @@ Do not memorize these as completed topics. Answer after relevant labs.
 | Failure, security, accessibility and scalability | 20 |
 | Trade-offs, clear communication and evidence | 20 |
 
-Aim for 80/100, explain errors, reattempt independently. This rubric is separate from historical chapter scores.
+Aim for 80/100, explain errors, reattempt independently. Only new assessments count in the fresh-start progress tracker.

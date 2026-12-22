@@ -1,6 +1,6 @@
 # 04 — Data Modeling and Contracts
 
-**Status:** studied in original Chapter 5. Independent implementation pending. [Progress](../../PROGRESS.md)
+**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
 
 ## 1. Entities, value objects, relationships and invariants
 

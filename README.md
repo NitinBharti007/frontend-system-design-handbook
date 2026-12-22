@@ -6,22 +6,24 @@ A practical learning handbook by Nitin Bharti: design, build, measure, explain a
 
 Start with a requirement, draw the architecture, decide ownership and contracts, implement a thin working slice manually in a separate project, test failures, measure results, and record why the design was chosen. Learn the underlying mechanism before relying on a library. The goal is to be able to design and defend trade-offs in an interview and a real project, not just memorize terminology.
 
+**Fresh start: 0/12 pillars complete.** All assessment scores reset; earlier notes remain only as optional study references.
+
 ## Twelve learning pillars
 
 | # | Pillar | Knowledge status | Practical evidence |
 | --- | --- | --- | --- |
-| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Studied; assessed (see progress) | Pending verification |
-| 02 | [Application Architecture](pillars/02-application-architecture/README.md) | Studied; assessed (see progress) | Pending verification |
-| 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Studied; assessed (see progress) | Pending verification |
-| 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Studied; assessed (see progress) | Pending verification |
-| 05 | [API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned | Pending verification |
-| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/README.md) | Planned | Pending verification |
-| 07 | [Browser and Rendering Architecture](pillars/07-browser-and-rendering/README.md) | Planned | Pending verification |
-| 08 | [Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/README.md) | Planned | Pending verification |
-| 09 | [Security, Authentication and Authorization](pillars/09-security-authentication-authorization/README.md) | Planned | Pending verification |
-| 10 | [Reliability, Real-Time and Offline Systems](pillars/10-reliability-realtime-offline/README.md) | Planned | Pending verification |
-| 11 | [Accessibility, Localization and UX](pillars/11-accessibility-localization-ux/README.md) | Planned | Pending verification |
-| 12 | [Testing, Production and Advanced Architecture](pillars/12-testing-production-advanced-architecture/README.md) | Planned | Pending verification |
+| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | Not started | Not started |
+| 02 | [Application Architecture](pillars/02-application-architecture/README.md) | Not started | Not started |
+| 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Not started | Not started |
+| 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Not started | Not started |
+| 05 | [API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned | Not started |
+| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/README.md) | Planned | Not started |
+| 07 | [Browser and Rendering Architecture](pillars/07-browser-and-rendering/README.md) | Planned | Not started |
+| 08 | [Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/README.md) | Planned | Not started |
+| 09 | [Security, Authentication and Authorization](pillars/09-security-authentication-authorization/README.md) | Planned | Not started |
+| 10 | [Reliability, Real-Time and Offline Systems](pillars/10-reliability-realtime-offline/README.md) | Planned | Not started |
+| 11 | [Accessibility, Localization and UX](pillars/11-accessibility-localization-ux/README.md) | Planned | Not started |
+| 12 | [Testing, Production and Advanced Architecture](pillars/12-testing-production-advanced-architecture/README.md) | Planned | Not started |
 
 ## Project: TaskSpace
 
@@ -40,7 +42,7 @@ TaskSpace is a **proposed** multi-user project and task management application. 
 
 ## Practical learning and revision
 
-- [Progress and assessment record](PROGRESS.md)
+- [Fresh-start progress and assessments](PROGRESS.md)
 - [Engineering labs](engineering-labs/README.md)
 - [System design case studies](case-studies/README.md)
 - [Quick revision](revision/README.md)
@@ -52,7 +54,7 @@ TaskSpace is a **proposed** multi-user project and task management application. 
 
 ## Evidence standard
 
-Every pillar should ultimately contain: problem, requirements, design diagram, TypeScript examples, alternatives and trade-offs, failure handling, a manual exercise, tests or measurements, and an interview explanation. Record actual evidence links in `PROGRESS.md` after completing work. Notes, illustrative code and guided assessment scores do **not** establish independent implementation or production readiness.
+Every pillar should ultimately contain: problem, requirements, design diagram, TypeScript examples, alternatives and trade-offs, failure handling, a manual exercise, tests or measurements, and an interview explanation. Record actual evidence links in `PROGRESS.md` after completing work. Previous learning scores are not carried over. Notes and illustrative code do **not** establish independent implementation or production readiness. Every pillar starts unverified until a new assessment and practical evidence are recorded.
 
 The learning target is **5 January 2027** for core practical coverage and a working TaskSpace slice; advanced topics may require additional practice. TypeScript continues in parallel.
 

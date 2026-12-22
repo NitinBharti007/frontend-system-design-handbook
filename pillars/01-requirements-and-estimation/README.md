@@ -1,6 +1,6 @@
 # 01 — Requirements and Capacity Estimation
 
-**Status:** studied in original Chapters 1–2. Independent reapplication pending. [Progress](../../PROGRESS.md)
+**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
 
 ## 1. Design before coding
 
@@ -59,7 +59,7 @@ Latency is time per request or user journey; throughput is work per time. p95 is
 
 Use explicit units (decimal MB/GB here) and clearly state assumptions. See [formulas](../../revision/formulas.md) for the complete reference.
 
-### Worked LearnHub example from Chapter 2
+### Worked LearnHub example (reference only)
 
 Assume 72,000 daily active users, 24 requests each, peak factor 5, mean in-flight duration at peak 0.4 s, average response 50 KB, 30 days/month.
 
@@ -140,6 +140,6 @@ This is an illustrative calculation. Validate inputs in real code and test unit 
 - [ ] Calculate RPS, bandwidth, storage and browser memory using stated units. Change one assumption and recalculate.
 - [ ] Draw a HLD and LLD of task creation; write acceptance criteria for success, 403, conflict and unknown outcome.
 - [ ] Explain why client validation cannot guarantee backend authorization or concurrency correctness.
-- [ ] Reattempt Chapter 1 independently and log evidence in [progress](../../PROGRESS.md).
+- [ ] Complete a fresh independent Pillar 1 assessment and log practical evidence in [progress](../../PROGRESS.md).
 
 [Next: Application Architecture](../02-application-architecture/README.md)

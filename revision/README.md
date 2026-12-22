@@ -1,6 +1,6 @@
 # Quick revision
 
-Use this index for a short daily review or pre-interview practice. The extensive notes for pillars 1–4 are assessed theory; remaining pillars are learning outlines.
+Use this index for a short daily review or pre-interview practice. Pillars 1–4 have reference notes, while pillars 5–12 currently have outlines. **All 12 pillars are unverified in the fresh-start tracker.**
 
 - [Capacity formulas](formulas.md)
 - [Architecture decision guide](architecture-cheatsheet.md)
@@ -18,7 +18,7 @@ Use this index for a short daily review or pre-interview practice. The extensive
 
 ## Before the final review on 5 January 2027
 
-- [ ] Revisit Chapter 1 independently (original score 64/100).
+- [ ] Complete Pillar 1 independently from scratch and record new evidence.
 - [ ] Explain each pillar without reading; practice TypeScript code from memory.
 - [ ] Demonstrate the TaskSpace core slice and one failure recovery.
 - [ ] Review actual performance and test evidence, not only assumptions.

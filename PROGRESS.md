@@ -1,66 +1,65 @@
-# Learning progress
+# Learning progress — fresh start
 
-Last recorded: 22 December 2026. Historical scores are preserved as reported in the learning conversation. These are guided learning assessments, not externally validated exams or independent project verification.
+**Reset date:** 22 December 2026. **Current progress: 0/12 pillars verified, 0 assessments passed, 0 TaskSpace implementations verified.**
 
-## Original chapter assessments
-
-| Chapter | Topic | Score | Assessment status |
-| --- | --- | ---: | --- |
-| 1 | Foundations of system design | 64/100 | Below 80% target; revisit independently |
-| 2 | Requirements, constraints and estimation | 95/100 | Assessed |
-| 3 | Architecture and boundaries | 96/100 | Assessed |
-| 4 | State ownership and client data flow | 99/100 | Assessed |
-| 5 | Data modeling, normalization and contracts | 99.5/100 | Assessed |
-| | **Cumulative** | **453.5/500 (90.7%)** | Historical record |
-
-Chapter 3 lesson assessments: **31/40**, recorded separately (not added to the total). Chapter 1 was reviewed with guidance but no independent passing reassessment is recorded. First four pillars consolidate Chapters 1–5; chapter scores are not pillar scores.
+This is a new learning journey. Previous chapter marks are **not carried over**, and old notes are reference material rather than credit. Do not assign scores until a new independent assessment is completed.
 
 ## Pillar progress
 
-| Pillar | Study | Independent exercise | TaskSpace implementation | Evidence |
-| --- | --- | --- | --- | --- |
-| 1. Requirements and Capacity Estimation | Studied / assessed | Pending | Pending | — |
-| 2. Application Architecture | Studied / assessed | Pending | Pending | — |
-| 3. State Management and Data Flow | Studied / assessed | Pending | Pending | — |
-| 4. Data Modeling and Contracts | Studied / assessed | Pending | Pending | — |
-| 5. API and Networking Engineering | Planned | Pending | Pending | — |
-| 6. Component Architecture and UI Engineering | Planned | Pending | Pending | — |
-| 7. Browser and Rendering Architecture | Planned | Pending | Pending | — |
-| 8. Performance, Caching and Scalability | Planned | Pending | Pending | — |
-| 9. Security, Authentication and Authorization | Planned | Pending | Pending | — |
-| 10. Reliability, Real-Time and Offline Systems | Planned | Pending | Pending | — |
-| 11. Accessibility, Localization and UX | Planned | Pending | Pending | — |
-| 12. Testing, Production and Advanced Architecture | Planned | Pending | Pending | — |
+| Pillar | Learning | Independent exercise | TaskSpace implementation | New assessment | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1. Requirements and Capacity Estimation | Not started | Pending | Pending | Not taken | — |
+| 2. Application Architecture | Not started | Pending | Pending | Not taken | — |
+| 3. State Management and Data Flow | Not started | Pending | Pending | Not taken | — |
+| 4. Data Modeling and Contracts | Not started | Pending | Pending | Not taken | — |
+| 5. API and Networking Engineering | Not started | Pending | Pending | Not taken | — |
+| 6. Component Architecture and UI Engineering | Not started | Pending | Pending | Not taken | — |
+| 7. Browser and Rendering Architecture | Not started | Pending | Pending | Not taken | — |
+| 8. Performance, Caching and Scalability | Not started | Pending | Pending | Not taken | — |
+| 9. Security, Authentication and Authorization | Not started | Pending | Pending | Not taken | — |
+| 10. Reliability, Real-Time and Offline Systems | Not started | Pending | Pending | Not taken | — |
+| 11. Accessibility, Localization and UX | Not started | Pending | Pending | Not taken | — |
+| 12. Testing, Production and Advanced Architecture | Not started | Pending | Pending | Not taken | — |
 
-## Accelerated plan (proposed)
+## Definition of complete
 
-The plan assumes about four focused hours per day for system design, with TypeScript practice continuing alongside it. This is a timebox, not a promise of mastery or a claim of completion.
+A pillar is **verified** only after all applicable conditions are met:
 
-| Dates (2026–27) | Focus | Expected evidence |
+1. Explain concepts in simple language with a relatable example and defend trade-offs without notes.
+2. Design requirements, boundaries, state/data flow and contracts for the relevant TaskSpace feature.
+3. Implement the agreed core exercise manually, or complete a documented design lab for conceptual topics.
+4. Test happy path, failure, edge case and recovery; provide code or measurement evidence.
+5. Complete a fresh independent assessment with at least **80/100** and correct mistakes. A score alone does not establish practical completion.
+6. Add actual evidence and reviewer feedback to this file. **No evidence = not complete.**
+
+## Proposed timebox
+
+Target: **5 January 2027**, about **four focused hours/day**. This is an ambitious core-coverage goal, not a promise that all advanced labs or a production SaaS will be finished.
+
+| Dates | Focus | Evidence goal |
 | --- | --- | --- |
-| Dec 22–23 | Requirements, architecture, data/state review; thin slice plan | Diagrams, contracts, self-written models |
-| Dec 24–25 | API/networking; task list and creation | API client lab, code + request tests |
-| Dec 26–27 | Component architecture, forms, browser and routing | Accessible board, rendering explanation |
-| Dec 28–29 | Caching, performance, large datasets | Profile before/after, cache/virtualization lab |
-| Dec 30–31 | Auth, tenant boundaries, reliability | Permission and retry/conflict cases |
-| Jan 1–2 | Realtime/offline; accessible workflows | One constrained collaboration or offline demo |
-| Jan 3–4 | Testing, observability, architecture trade-offs | Tests and measured report, case-study review |
-| Jan 5 | Buffer, independent assessment, demo and gap review | Working core slice and evidence index |
+| Dec 22–23 | Pillars 1–4: fresh requirements, architecture, state and data design | Self-written TaskSpace diagrams, models, contracts and fresh assessments |
+| Dec 24–25 | Pillar 5: HTTP/API, network errors, task list and creation | Typed client and tested vertical slice |
+| Dec 26–27 | Pillars 6–7: components, accessibility basics, browser/rendering | Task form/board, keyboard path and rendering lab |
+| Dec 28–29 | Pillar 8: cache, performance and scaling | Baseline/profile, bounded list and improvement evidence |
+| Dec 30–31 | Pillar 9 and security aspects of 10: auth/tenant boundaries and failures | Negative access and conflict tests |
+| Jan 1–2 | Pillars 10–11: realtime/offline concepts and accessible UX | One constrained recovery demo and keyboard audit |
+| Jan 3–4 | Pillar 12: tests, production reasoning and design trade-offs | Test suite, evidence report and independent case study |
+| Jan 5 | Final assessment, demo, gap review | Verified core slice and honest unfinished-topic list |
 
-If behind, reduce feature scope before removing validation or failure tests. Treat the advanced labs as follow-up where time is insufficient. Do not mark anything done merely because its planned date passed.
+If time is short, reduce optional features before cutting tests or pretending a topic is complete. Planned dates do not change status automatically.
 
-## Definition of verified
+## New assessment record
 
-- [ ] Explain the problem, boundaries and trade-offs without notes.
-- [ ] Implement the core behavior independently; link the actual commit or lab.
-- [ ] Demonstrate a success path, at least one failure path and recovery.
-- [ ] Measure performance where relevant; record environment, dataset and results.
-- [ ] Review accessibility, security and correctness implications.
-- [ ] Record what remains unknown.
+| Date | Pillar | Assessment /100 | Practical review | Outcome | Evidence |
+| --- | --- | ---: | --- | --- | --- |
+| — | — | — | Not started | Pending | — |
 
-## Evidence log template
+## Evidence log
 
-| Date | Pillar/lab | What I implemented | Why I chose it | Test or measurement | Commit/link | Review status |
+| Date | Pillar/lab | What I implemented | Design reasoning | Test or measurement | Commit/link | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
 
-No independent TaskSpace implementation or measured performance evidence is recorded yet. Previous ShopHub Mini practice is separate; add actual source links and verification before claiming it as completed evidence.
+**Next action:** Begin Pillar 1 from scratch: define TaskSpace actors, functional/non-functional requirements, constraints, capacity assumptions and acceptance criteria **in your own words**. Do not copy the prepared project draft as an answer.
+
+No TaskSpace implementation, new assessment or measured performance evidence has been verified yet.

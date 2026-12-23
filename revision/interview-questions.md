@@ -1,6 +1,6 @@
 # Interview Questions — Quick Recall
 
-**How to practice:** Answer each question aloud in 30–60 seconds **before** reading the model answer. Use the [full Pillar 1 guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md) when an answer is unclear.
+**How to practice:** Answer each question aloud in 30–60 seconds **before** reading the model answer. Use the [full Pillar 1 guide](../pillars/01-requirements-and-estimation/notes.md) when an answer is unclear.
 
 ## Pillar 1: requirements and capacity
 

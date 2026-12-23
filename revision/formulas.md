@@ -1,32 +1,63 @@
-# Capacity estimation formulas
+# Formula Cheat Sheet — Requirements and Capacity
 
-Use consistent units. This handbook uses decimal KB = 1,000 B, MB = 1,000,000 B, GB = 1,000,000,000 B, TB = 1,000,000,000,000 B; 1 byte = 8 bits. Binary KiB/MiB/GiB differ.
+Use this page for **quick recall**, not as your first explanation. Learn each formula with examples in the [Pillar 1 study guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md).
 
-| Metric | Formula |
+**Units:** decimal 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes; 1 byte = 8 bits; 1 day = 86,400 seconds. Binary KiB/MiB are different.
+
+## Traffic
+
+| Find | Formula |
 | --- | --- |
-| Requests per day | DAU × requests per user per day |
-| Average RPS | Daily requests / 86,400 |
-| Modeled peak RPS | Average RPS × assumed peak factor |
-| Mean in-flight | Arrival rate (requests/s) × mean duration (s), stable workload |
-| Response transfer/day GB | Requests/day × bytes/response / 1e9 |
-| Bandwidth Mbps | RPS × bytes per response × 8 / 1e6 |
-| Logical storage growth | New entities/day × bytes/entity × days |
-| Modeled browser data memory | Retained count × estimated bytes/record |
-| Measured latency contribution | Stage duration / journey duration × 100 (if non-overlapping) |
-| SLI success % | Successful eligible events / all eligible events × 100 |
-| Allowed failures | Eligible events × (1 − SLO as fraction), subject to policy rounding |
-| Error budget consumed % | Actual failures / allowed failures × 100 |
-| Serial path modeled throughput | Minimum comparable stage capacity (under simplified assumptions) |
-| Utilization % | Demand / capacity × 100 |
-| Spare capacity | Capacity − demand |
-| Budget excess % | (Actual − budget) / budget × 100 |
+| RPM | Active users × requests per user per minute |
+| RPS from RPM | RPM ÷ 60 |
+| Daily requests | DAU × requests per user per day |
+| Average RPS from daily requests | Daily requests ÷ 86,400 |
+| Estimated peak RPS | Average RPS × assumed peak factor |
+| Read RPS | Total RPS × read fraction |
+| Write RPS | Total RPS × write fraction |
 
-## Practice answers
+## Capacity and reliability
 
-- 200,000 × 2 KB = 400 MB modeled record data; 50 × 2 KB = 100 KB (0.1 MB).
-- 1,728,000 requests/day → 20 RPS average, 100 RPS estimated peak at factor 5.
-- At 100 RPS and 0.4 s average duration → 40 mean in-flight.
-- 20,000 events, 30 failures → 99.85% success; 99.9% SLO allows 20 failures, 150% budget consumed.
-- 700 KB bundle vs 500 KB budget → 200 KB excess, 40% above budget.
+| Find | Formula |
+| --- | --- |
+| Planned RPS per server | Safe RPS/server × target utilization fraction |
+| Required healthy servers | ceil(peak RPS ÷ planned RPS/server) |
+| Provisioned servers for N failures | Required healthy servers + N (identical-server model) |
+| Remaining safe capacity | Healthy servers × safe RPS/server |
+| Actual utilization (%) | Demand RPS ÷ remaining safe capacity × 100 |
+| Headroom (%) | 100 − utilization (%) |
+| Spare capacity (RPS) | Remaining safe capacity − demand RPS |
+| Future demand | Current demand × (1 + growth fraction) |
 
-A p95 latency goal cannot replace a mean latency when estimating average in-flight work. Real peak traffic, request fan-out and resource limits require measurement. Test worst plausible cases, but be explicit about which estimates are modeled.
+**TaskSpace checkpoint:** 240 peak RPS, 100 safe RPS/server, 80% target → 80 planned RPS/server → 3 required healthy servers → **4 provisioned to tolerate one failure**. After failure: 240 ÷ 300 × 100 = **80% utilization**.
+
+## Storage, network, and concurrency
+
+| Find | Formula |
+| --- | --- |
+| Raw logical storage | Record count × bytes per record |
+| Storage growth | New records/period × bytes/record |
+| Data sent per second | RPS × bytes per response |
+| Bandwidth (Mbps) | RPS × bytes/response × 8 ÷ 1,000,000 |
+| Mean in-flight requests | Throughput (RPS) × mean request duration (seconds) |
+| Modeled retained data size | Record count × estimated bytes/record |
+
+**Fast checks:**
+
+- 10,000 tasks × 2 KB = **20 MB** initial logical data.
+- 5,000 new tasks/month × 2 KB × 12 = **120 MB** additional data; **140 MB** including initial.
+- 160 RPS × 50 KB = **8 MB/s = 64 Mbps** response payload.
+- 50 RPS × 0.4 seconds = **20 average in-flight requests**.
+
+## Other reference formulas (not independently verified)
+
+| Find | Formula |
+| --- | --- |
+| Success SLI (%) | Successful eligible events ÷ eligible events × 100 |
+| Allowed failures | Eligible events × (1 − SLO fraction), subject to rounding policy |
+| Error budget consumed (%) | Actual failures ÷ allowed failures × 100 |
+| Transfer/day (GB) | Requests/day × bytes/response ÷ 1,000,000,000 |
+| Budget excess (%) | (Actual − budget) ÷ budget × 100 |
+| Simplified serial-path throughput | Minimum comparable stage capacity, if requests traverse each stage |
+
+**Remember:** Estimates are not benchmarks. Safe server capacity, peak multiplier, latency, response size, and bottlenecks need measurement. p95 latency is not the mean duration used in Little's Law.

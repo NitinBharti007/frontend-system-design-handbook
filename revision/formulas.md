@@ -1,6 +1,6 @@
 # Formula Cheat Sheet — Requirements and Capacity
 
-Use this page for **quick recall**, not as your first explanation. Learn each formula with examples in the [Pillar 1 study guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md).
+Use this page for **quick recall**, not as your first explanation. Learn each formula with examples in the [Pillar 1 study guide](../pillars/01-requirements-and-estimation/notes.md).
 
 **Units:** decimal 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes; 1 byte = 8 bits; 1 day = 86,400 seconds. Binary KiB/MiB are different.
 

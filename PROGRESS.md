@@ -47,7 +47,7 @@ Scores below reflect guided and corrected attempts, **not independent assessment
 | 3N | Average versus peak; server sizing | 10/10 |
 | 3O | Capacity trade-offs and safety margins | 9.5/10 (rounded from 9.5, 10, 9.5) |
 
-[Read the easy-to-follow study notes and worked examples](pillars/01-requirements-and-estimation/guided-capacity-notes.md).
+[Read the easy-to-follow study notes and worked examples](pillars/01-requirements-and-estimation/notes.md).
 
 ## Definition of complete
 

@@ -40,7 +40,7 @@ TaskSpace is a **proposed** multi-user project and task management application. 
 - [Performance evidence report](project/performance-report.md)
 - [Testing strategy](project/testing-strategy.md)
 
-## Professional study notes
+## Study notes
 
 Each pillar uses clear, simple English and includes concepts, worked formulas, assumptions, examples, trade-offs, common mistakes and interview preparation. Notes document learning, not proof of implementation. Start with [Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/guided-capacity-notes.md); later pillars will receive notes as their content is taught and reviewed.
 

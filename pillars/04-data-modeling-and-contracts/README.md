@@ -8,17 +8,16 @@
 
 ## What this pillar covers
 
-- 1. E
-- 2. Normalizatio
-- 3. Selectors a
-- 4. DTO → validated domai
-- 5. TypeScript safety a
-- 6. Co
-- 7. Pagi
-- 8. I
+- Entities, value objects, relationships and invariants
+- Normalization and lookup
+- Selectors and structural sharing
+- DTO → validated domain → presentation
+- TypeScript safety and utility types
+- Contract evolution
+- Pagination, stale updates and consistency
 
 ## Learning and progress
 
 Read the notes, try the exercises yourself, and check what is actually complete in [PROGRESS.md](../../PROGRESS.md). Reference material is not proof of completed learning.
 
-[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)
+[All 12 pillars](../../README.md) · [Quick revision](../../revision/README.md)

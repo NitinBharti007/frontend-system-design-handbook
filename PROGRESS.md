@@ -47,7 +47,7 @@ Scores below reflect guided and corrected attempts, **not independent assessment
 | 3N | Average versus peak; server sizing | 10/10 |
 | 3O | Capacity trade-offs and safety margins | 9.5/10 (rounded from 9.5, 10, 9.5) |
 
-[Read the professional English study notes and worked examples](pillars/01-requirements-and-estimation/guided-capacity-notes.md).
+[Read the easy-to-follow study notes and worked examples](pillars/01-requirements-and-estimation/guided-capacity-notes.md).
 
 ## Definition of complete
 
@@ -58,7 +58,7 @@ A pillar is verified only when the learner:
 3. Completes the agreed implementation or documented design lab.
 4. Tests happy path, failure, edge cases and recovery where applicable, recording real evidence.
 5. Passes an independent assessment with at least **80/100** and addresses mistakes.
-6. Reviews clear, professional English notes and revision formulas.
+6. Reviews clear, easy-to-follow English notes and revision formulas.
 7. Records links and reviewer feedback below.
 
 **No evidence means no verified completion.** Guided scores never substitute for independent work.

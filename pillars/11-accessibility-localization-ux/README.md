@@ -1,45 +1,22 @@
 # 11 — Accessibility, Localization and UX
 
-**Status: Planned.** This is a learning outline, not a completed chapter or verified implementation.
+**Status:** Planned. The linked file is a topic outline, not a finished lesson or completed exercise.
 
-## Learning objective
+## Start here
 
-Ensure users can operate interfaces across abilities, devices, languages and network conditions.
+- [Topic outline](notes.md) — what we'll learn when we reach this pillar.
 
-## Coverage checklist
+## What this pillar covers
 
-- [ ] Semantic HTML, keyboard navigation, focus management, labels/forms, ARIA when semantics insufficient, screen-reader announcements
-- [ ] Accessible dialog, autocomplete, virtualized list and drag/drop alternatives; reduced motion, color contrast and touch targets
-- [ ] Responsive/mobile layout, loading/empty/error/partial/permission/offline states, progressive disclosure and recoverable actions
-- [ ] Internationalization: Intl, locale-aware numbers, currency, timezones, pluralization, RTL, externalized strings, sort/search conventions
-- [ ] UX performance, network feedback and accessibility test methodology
+- Learning objective
+- Coverage checklist
+- TaskSpace application
+- Manual lab and evidence
+- Interview prompt
+- Notes to complete after study
 
-## TaskSpace application
+## Learning and progress
 
-Make task creation and status change usable by keyboard and at narrow viewport; display useful empty, error and pending states. Add a locale/date formatting example.
+We'll add easy explanations, real examples, TypeScript, and practice as we study. Check [PROGRESS.md](../../PROGRESS.md) for what has actually been completed.
 
-## Manual lab and evidence
-
-Keyboard-only flow, screen-reader spot check, contrast and viewport audit; test focus restoration and non-drag alternative; check time/date locale edge cases.
-
-- [ ] Implement the core mechanism independently.
-- [ ] Record a diagram, design decision and alternatives.
-- [ ] Test success, failure and recovery; link real code or measurement.
-- [ ] Answer the interview question without notes.
-
-## Interview prompt
-
-How do you make a task board accessible without relying solely on drag-and-drop? Include keyboard, focus, semantic structure and announcements.
-
-## Notes to complete after study
-
-- Problem and requirements:
-- Proposed design and data flow:
-- TypeScript / React example:
-- Why this design; alternative and drawback:
-- Failure and security handling:
-- Actual test results / commit links:
-
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
-
-[Next: Testing, Production and Advanced Architecture](../12-testing-production-advanced-architecture/README.md)
+[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)

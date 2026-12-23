@@ -1,6 +1,6 @@
 # Common Mistakes — Quick Corrections
 
-Use this checklist after studying a topic. For explanations and examples, open the [Pillar 1 study guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md).
+Use this checklist after studying a topic. For explanations and examples, open the [Pillar 1 study guide](../pillars/01-requirements-and-estimation/notes.md).
 
 ## Pillar 1: requirements and capacity (guided practice completed)
 

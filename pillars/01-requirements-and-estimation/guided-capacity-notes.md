@@ -1,6 +1,6 @@
 # Requirements and Capacity Estimation — A Beginner-Friendly Study Guide
 
-**Pillar 1 · Guided learning notes · Professional English**
+**Pillar 1 · Guided learning notes · Simple English**
 
 > **Start here:** You do not need previous system design experience. This guide explains each idea, why it matters, how to calculate it, and how to use it in a real design discussion.
 >

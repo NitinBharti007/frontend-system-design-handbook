@@ -1,45 +1,22 @@
 # 10 — Reliability, Real-Time and Offline Systems
 
-**Status: Planned.** This is a learning outline, not a completed chapter or verified implementation.
+**Status:** Planned. The linked file is a topic outline, not a finished lesson or completed exercise.
 
-## Learning objective
+## Start here
 
-Design safe recovery from disconnection, competing changes and realtime events.
+- [Topic outline](notes.md) — what we'll learn when we reach this pillar.
 
-## Coverage checklist
+## What this pillar covers
 
-- [ ] Optimistic/pessimistic writes, temporary IDs, ack ordering, reconciliation, idempotency and conflict/version checking
-- [ ] Polling, long polling, SSE, WebSocket, heartbeat, reconnect and resume, event deduplication, ordering and backpressure
-- [ ] Offline/PWA: service workers, IndexedDB, queues, schema migration, replay, conflict policy, cross-tab coordination
-- [ ] Files/media: upload/download, progress, chunking/resume, ranges, object URL cleanup, adaptive streaming concepts and optional WebRTC overview
-- [ ] Collaborative editing: OT/CRDT concepts, server-authoritative vs peer convergence, task ordering/ranks; deterministic streaming AI chat with cancel/resume
+- Learning objective
+- Coverage checklist
+- TaskSpace application
+- Manual lab and evidence
+- Interview prompt
+- Notes to complete after study
 
-## TaskSpace application
+## Learning and progress
 
-After the core task workflow works, add one constrained realtime or offline task-update demonstration; document pending, conflict, duplicate and reconnect states.
+We'll add easy explanations, real examples, TypeScript, and practice as we study. Check [PROGRESS.md](../../PROGRESS.md) for what has actually been completed.
 
-## Manual lab and evidence
-
-Simulate offline queued writes, out-of-order server events, version conflicts and duplicate replay. Separate lab for resumable file upload and streaming chunks.
-
-- [ ] Implement the core mechanism independently.
-- [ ] Record a diagram, design decision and alternatives.
-- [ ] Test success, failure and recovery; link real code or measurement.
-- [ ] Answer the interview question without notes.
-
-## Interview prompt
-
-What happens when both users move the same card while one is offline? Describe version checks, conflict UX and reconciliation.
-
-## Notes to complete after study
-
-- Problem and requirements:
-- Proposed design and data flow:
-- TypeScript / React example:
-- Why this design; alternative and drawback:
-- Failure and security handling:
-- Actual test results / commit links:
-
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
-
-[Next: Accessibility, Localization and UX](../11-accessibility-localization-ux/README.md)
+[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)

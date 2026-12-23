@@ -10,17 +10,16 @@
 
 ## What this pillar covers
 
-- 1. Desig
-- 2. Desig
-- 3. Accepta
-- 4. Metrics a
-- 5. Estimate workload, storage, traffic a
-- 6. Bottle
-- 7. TypeScript estimatio
-- 8. I
+- Design before coding
+- Design frameworks
+- Acceptance criteria and thin vertical slices
+- Metrics and objectives
+- Estimate workload, storage, traffic and memory
+- Bottlenecks and testing
+- TypeScript estimation example
 
 ## Learning and progress
 
 Read the notes, try the exercises yourself, and check what is actually complete in [PROGRESS.md](../../PROGRESS.md). Reference material is not proof of completed learning.
 
-[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)
+[All 12 pillars](../../README.md) · [Quick revision](../../revision/README.md)

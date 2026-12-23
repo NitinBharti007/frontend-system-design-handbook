@@ -1,6 +1,8 @@
 # 01 — Requirements and Capacity Estimation
 
-**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
+**Status: Guided practice complete (16/16); TaskSpace design lab and independent assessment pending.** These explanations and guided scores are learning references, not practical verification. [Progress](../../PROGRESS.md)
+
+**Guided study notes:** [Capacity estimation, formulas, worked TaskSpace examples and interview revision](guided-capacity-notes.md).
 
 ## 1. Design before coding
 

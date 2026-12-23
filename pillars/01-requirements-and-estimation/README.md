@@ -5,8 +5,7 @@
 ## Start here
 
 
-- [Step-by-step beginner study guide](guided-capacity-notes.md) — start here for clear examples and calculations.
-- [Additional reference notes](notes.md) — more topics, examples, and interview questions.
+- [Read the notes](notes.md) — simple explanations, worked examples, formulas, diagrams, and practice.
 
 ## What this pillar covers
 

@@ -1,64 +1,55 @@
-# Interview questions
+# Interview Questions — Quick Recall
 
-## Reference concepts — concise model answers (not yet verified in the fresh-start track)
+**How to practice:** Answer each question aloud in 30–60 seconds **before** reading the model answer. Use the [full Pillar 1 guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md) when an answer is unclear.
 
-**1. What is frontend system design?** Organize UI, rendering, state, communication and reliability around requirements and trade-offs; define what frontend owns and what backend guarantees.
+## Pillar 1: requirements and capacity
 
-**2. How do you explain requirements?** FR is what user can do; NFR is how well it works; constraints restrict options; assumptions qualify planning. Use measurable acceptance criteria.
+**1. What is the difference between FR, NFR, and constraints?**  
+An FR defines a capability, an NFR defines a measurable quality or behavior target, and a constraint limits possible solutions.
 
-**3. HLD versus LLD?** HLD defines components/modules and communication boundaries; LLD defines their interfaces, behavior, models and transitions.
+**2. How do you decide MVP scope?**  
+Identify essential user journeys, prioritize using Must/Should/Could/Won't, and agree on what is deferred.
 
-**4. SLI, SLO, SLA?** Indicator is measured; objective is a target; agreement is an external commitment with defined conditions. Error budget measures allowed failures and consumption.
+**3. Why do you estimate peak RPS instead of using only average RPS?**  
+Busy periods may be several times higher than the average. Capacity must account for expected bursts.
 
-**5. Why modular monolith?** Clear business ownership and localized changes with a single deployment; consider micro frontends for independent delivery only if benefits outweigh overhead.
+**4. How do you calculate required servers?**  
+Divide peak RPS by planned RPS per server and round up. Planned RPS per server is safe capacity multiplied by target utilization.
 
-**6. How do you enforce module boundaries?** Public interfaces, intentional directed dependencies, lint restrictions, dependency cycle analysis, typechecks and review.
+**5. What is headroom?**  
+The portion of modeled safe capacity that remains unused: 100% minus actual utilization.
 
-**7. What is DIP?** High-level business behavior depends on stable abstractions instead of concrete transport; inject repository/strategy. LSP requires behavioral correctness, not just matching type.
+**6. How do you plan for one server failure?**  
+Calculate how many healthy servers must remain within the utilization target, then provision one additional identical instance.
 
-**8. Which state belongs where?** Server facts in scoped query cache, navigable state in URL, local form/UI in nearest owner, shared client data in feature store, derived values calculated.
+**7. Why choose four servers rather than three or five in TaskSpace?**  
+At 240 peak RPS and 100 safe RPS/server, four servers run at 60% normally and 80% after one failure. Three fail the one-server-failure target; five add cost beyond the stated requirement.
 
-**9. Why use a discriminated union?** Make valid states explicit, allow narrowing and exhaustive handling, prevent contradictory independent booleans.
+**8. What is the difference between throughput and in-flight concurrency?**  
+Throughput is requests per second. Average in-flight concurrency is approximately throughput × mean duration in seconds, for a stable workload.
 
-**10. What is a query key and why include filters?** It identifies cached data by all inputs affecting response, such as tenant, filter and page; isolate private data and prevent wrong reuse.
+**9. How do you estimate bandwidth?**  
+Multiply RPS by response bytes to find bytes/second, then multiply by eight for bits/second.
 
-**11. staleTime versus gcTime?** Freshness duration vs inactive cache retention duration. Invalidation marks data stale and can trigger refetch.
+**10. Why are capacity calculations not proof of production readiness?**  
+They rely on assumptions. Real traffic, latency, failure behavior, and dependency limits must be measured.
 
-**12. Optimistic versus pessimistic?** Optimistic improves responsiveness but must reconcile; pessimistic waits for authoritative confirmation. Unknown outcomes must be checked, not blindly retried.
+## Cross-pillar reference questions (not yet verified)
 
-**13. Why use normalization?** Maintain unique shared live entities and refer by ID; reduces inconsistencies but adds complexity. Avoid mirroring query cache unnecessarily.
+**11. HLD versus LLD?** HLD describes boundaries and communication; LLD defines interfaces, models, and behavior.
 
-**14. Why runtime validation?** API JSON is untrusted; TypeScript annotations and utility types do not validate data at runtime. Decode unknown, validate then adapt.
+**12. How do you choose state ownership?** Server facts belong in a scoped server-state cache, navigable state in the URL, and local UI state near its consumers; derive values when possible.
 
-**15. How to avoid stale updates?** Stable query keys/abort for reads, server-generated versions and conflict checks for updates, operation IDs for safe retries.
+**13. Why validate API responses at runtime?** TypeScript does not validate unknown JSON at runtime; validate and adapt at the boundary.
 
-**16. Offset vs cursor pagination?** Offset handles page jumps but can shift under writes; cursor uses a stable position for traversal. Neither automatically guarantees consistent snapshots.
+**14. Optimistic versus pessimistic updates?** Optimistic updates show provisional UI immediately and reconcile on failure; pessimistic updates wait for confirmation, especially for high-risk operations.
 
-**17. Why preserve purchase price?** It is a historical business fact, independent of current catalog price; preserves invoices and refunds.
+**15. Offset versus cursor pagination?** Offset supports page jumps but can shift with concurrent inserts; cursors provide a stable traversal position when properly designed.
 
-**18. How to find a frontend bottleneck?** Establish user-journey timing, inspect Network, Performance and React Profiler; compare same workload after targeted change.
+**16. How do you identify frontend bottlenecks?** Measure a user journey, inspect network and rendering, change the measured bottleneck, then compare results.
 
-## Planned practical questions
+## Independent assessment reminder
 
-Do not memorize these as completed topics. Answer after relevant labs.
+Guided exercise scores are not certification. Pillar 1 still requires a reviewed TaskSpace design lab and an independent assessment of at least **80/100** with mistakes corrected.
 
-- Design a typed API client with timeout, cancellation, retry and idempotency.
-- Compare browser cache, CDN and server-state cache; prevent tenant leakage.
-- Explain layout, paint, compositing, event loop, SSR and hydration trade-offs.
-- Design an accessible modal/autocomplete, complex form and keyboard task board.
-- Design tenant permission checks and explain XSS, CSRF, CORS and CSP.
-- Compare polling, SSE and WebSocket; design reconnection, versioning and offline replay.
-- Explain file chunking/resume, streaming rendering and cleanup.
-- Design a testing and observability approach with SLOs and rollback strategy.
-
-## Self-assessment rubric (independent)
-
-| Dimension | Marks |
-| --- | ---: |
-| Requirements, scope and estimation | 20 |
-| Architecture and ownership | 20 |
-| Data, API and TypeScript correctness | 20 |
-| Failure, security, accessibility and scalability | 20 |
-| Trade-offs, clear communication and evidence | 20 |
-
-Aim for 80/100, explain errors, reattempt independently. Only new assessments count in the fresh-start progress tracker.
+[Track actual evidence](../PROGRESS.md).

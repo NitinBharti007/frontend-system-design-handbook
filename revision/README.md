@@ -6,7 +6,7 @@
 
 | Goal | Read |
 | --- | --- |
-| Learn Pillar 1 from the beginning | [Beginner-friendly Pillar 1 study guide](../pillars/01-requirements-and-estimation/guided-capacity-notes.md) |
+| Learn Pillar 1 from the beginning | [Beginner-friendly Pillar 1 study guide](../pillars/01-requirements-and-estimation/notes.md) |
 | Recall capacity calculations | [Formula cheat sheet](formulas.md) |
 | Make a design decision | [Architecture decision guide](architecture-cheatsheet.md) |
 | Avoid recurring errors | [Common mistakes](common-mistakes.md) |

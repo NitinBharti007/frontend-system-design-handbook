@@ -1,45 +1,22 @@
 # 07 — Browser and Rendering Architecture
 
-**Status: Planned.** This is a learning outline, not a completed chapter or verified implementation.
+**Status:** Planned. The linked file is a topic outline, not a finished lesson or completed exercise.
 
-## Learning objective
+## Start here
 
-Explain how code becomes pixels and choose rendering and navigation strategies deliberately.
+- [Topic outline](notes.md) — what we'll learn when we reach this pillar.
 
-## Coverage checklist
+## What this pillar covers
 
-- [ ] DOM/CSSOM, style/layout/paint/compositing; event loop, microtasks, rendering frames, long tasks and browser memory
-- [ ] CSR, SSR, SSG, ISR, RSC, streaming, hydration and islands; framework-specific trade-offs, SEO and data boundaries
-- [ ] Routing, layouts, nested routes, deep links, search parameters, route splitting and error/loading boundaries
-- [ ] Feature detection, progressive enhancement, browser interoperability, Web Components and Shadow DOM
-- [ ] Why hydration mismatches happen; measure field versus lab behavior; understand client/server component boundaries
+- Learning objective
+- Coverage checklist
+- TaskSpace application
+- Manual lab and evidence
+- Interview prompt
+- Notes to complete after study
 
-## TaskSpace application
+## Learning and progress
 
-Compare TaskSpace public landing page and authenticated board; document rendering choice, loading boundaries and deep-link behavior.
+We'll add easy explanations, real examples, TypeScript, and practice as we study. Check [PROGRESS.md](../../PROGRESS.md) for what has actually been completed.
 
-## Manual lab and evidence
-
-Implement a tiny event-loop experiment, a simple server-render-to-hydrate demo and a route loading experiment. Record actual browser timings.
-
-- [ ] Implement the core mechanism independently.
-- [ ] Record a diagram, design decision and alternatives.
-- [ ] Test success, failure and recovery; link real code or measurement.
-- [ ] Answer the interview question without notes.
-
-## Interview prompt
-
-Why is SSR not always faster? Explain server work, network, hydration, interaction and caching.
-
-## Notes to complete after study
-
-- Problem and requirements:
-- Proposed design and data flow:
-- TypeScript / React example:
-- Why this design; alternative and drawback:
-- Failure and security handling:
-- Actual test results / commit links:
-
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
-
-[Next: Performance, Caching and Scalability](../08-performance-caching-and-scalability/README.md)
+[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)

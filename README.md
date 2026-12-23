@@ -6,7 +6,7 @@ A practical learning handbook by Nitin Bharti: design, build, measure, explain a
 
 Start with a requirement, draw the architecture, decide ownership and contracts, implement a thin working slice manually in a separate project, test failures, measure results, and record why the design was chosen. Learn the underlying mechanism before relying on a library. The goal is to be able to design and defend trade-offs in an interview and a real project, not just memorize terminology.
 
-**Progress: 0/12 pillars verified.** Pillar 1 guided practice is complete (**16/16 exercises passed**); its TaskSpace design lab and independent assessment remain pending. No TaskSpace implementation or deployment has been verified. [Read the Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/guided-capacity-notes.md). No new independent pillar assessments or TaskSpace implementation have been verified. Earlier notes remain optional study references.
+**Progress: 0/12 pillars verified.** Pillar 1 guided practice is complete (**16/16 exercises passed**); its TaskSpace design lab and independent assessment remain pending. No TaskSpace implementation or deployment has been verified. [Read the Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/notes.md). No new independent pillar assessments or TaskSpace implementation have been verified. Earlier notes remain optional study references.
 
 ## Twelve learning pillars
 
@@ -42,7 +42,7 @@ TaskSpace is a **proposed** multi-user project and task management application. 
 
 ## Study notes
 
-Each pillar uses clear, simple English and includes concepts, worked formulas, assumptions, examples, trade-offs, common mistakes and interview preparation. Notes document learning, not proof of implementation. Start with [Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/guided-capacity-notes.md); later pillars will receive notes as their content is taught and reviewed.
+Each pillar uses clear, simple English and includes concepts, worked formulas, assumptions, examples, trade-offs, common mistakes and interview preparation. Notes document learning, not proof of implementation. Start with [Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/notes.md); later pillars will receive notes as their content is taught and reviewed.
 
 ## Practical learning and revision
 

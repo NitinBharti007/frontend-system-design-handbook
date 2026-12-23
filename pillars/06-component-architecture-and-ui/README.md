@@ -1,45 +1,26 @@
 # 06 — Component Architecture and UI Engineering
 
-**Status: Planned.** This is a learning outline, not a completed chapter or verified implementation.
+**Status:** Planned; only a topic outline is available so far.
 
-## Learning objective
+## Start here
 
-Design reusable and accessible UI contracts that scale with feature complexity.
+- [Topic outline](notes.md) — topics to cover when we reach this pillar.
 
-## Coverage checklist
+## What this pillar covers
 
-- [ ] Component granularity, composition vs inheritance, controlled/uncontrolled APIs; headless and compound components
-- [ ] Design tokens, primitives, variants, shared UI versus domain-specific components, responsive layout and design system documentation
-- [ ] Form states, schema-driven validation, multi-step workflows, form errors and focus, field arrays
-- [ ] Component-level LLD: autocomplete, data table, modal, toast, tabs and task card; event contracts
-- [ ] Complex board interactions: drag-and-drop with keyboard alternative; undo, ordering, interaction state and conflict UX
+- Lear
+- Coverage checklist
 
-## TaskSpace application
+- [ ] Compo
+- TaskSpace applicatio
+- Ma
+- I
+- Notes to complete after study
 
-Build task card, editable task form and a status board. Use semantic structure and test a keyboard-only status change.
+- Problem a
 
-## Manual lab and evidence
+## Learning and progress
 
-Design generic props in TypeScript, implement a controlled and uncontrolled input, manually build a small accessible dialog/autocomplete, validate focus and error behavior.
+Read the notes, try the exercises yourself, and check what is actually complete in [PROGRESS.md](../../PROGRESS.md). Reference material is not proof of completed learning.
 
-- [ ] Implement the core mechanism independently.
-- [ ] Record a diagram, design decision and alternatives.
-- [ ] Test success, failure and recovery; link real code or measurement.
-- [ ] Answer the interview question without notes.
-
-## Interview prompt
-
-When should a generic component be headless rather than feature-specific? Explain API, ownership, accessibility and trade-offs.
-
-## Notes to complete after study
-
-- Problem and requirements:
-- Proposed design and data flow:
-- TypeScript / React example:
-- Why this design; alternative and drawback:
-- Failure and security handling:
-- Actual test results / commit links:
-
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
-
-[Next: Browser and Rendering Architecture](../07-browser-and-rendering/README.md)
+[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)

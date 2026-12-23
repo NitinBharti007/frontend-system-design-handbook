@@ -8,7 +8,6 @@
 
 ## What this pillar covers
 
-- Learning objective
 - Coverage checklist
 - TaskSpace application
 - Manual lab and evidence
@@ -19,4 +18,4 @@
 
 We'll add easy explanations, real examples, TypeScript, and practice as we study. Check [PROGRESS.md](../../PROGRESS.md) for what has actually been completed.
 
-[All 12 pillars](../README.md) · [Quick revision](../../revision/README.md)
+[All 12 pillars](../../README.md) · [Quick revision](../../revision/README.md)

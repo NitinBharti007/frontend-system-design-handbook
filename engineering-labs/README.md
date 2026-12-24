@@ -1,6 +1,6 @@
 # Engineering labs
 
-All labs are **planned**. The rule is to build the core mechanism in TypeScript before reaching for libraries, then compare the library's guarantees with your manual design. Keep implementations in a separate source repository; add evidence links after testing.
+These are **optional practical challenge references** tied to the pillars, not 16 extra chapters to read before continuing. The Pillar 1 integrated **design** lab was evaluated at **50/50**; the manual L01 implementation/test evidence has not been verified. The remaining labs are planned. The rule is to build the core mechanism in TypeScript before reaching for libraries, then compare the library's guarantees with your manual design. Keep implementations in a separate source repository; add evidence links after testing.
 
 | Lab | Manual task | Minimum verification | Pillars |
 | --- | --- | --- | --- |
@@ -20,6 +20,13 @@ All labs are **planned**. The rule is to build the core mechanism in TypeScript 
 | L14 | Streaming text and graphics | Cancel chunk stream, handle error; SVG vs Canvas trade-off | 7, 10 |
 | L15 | Interop/embedded integration | Feature detection, sandbox, validated postMessage, cross-tab cleanup | 7, 9 |
 | L16 | Reproducible failure and production plan | Test trace, sanitized log, SLO and rollback | 12 |
+
+## How to use this list
+
+- During a pillar, open only the lab IDs assigned to that pillar.
+- For accelerated learning, combine related lab tasks into one coherent submission where appropriate, but still check every listed skill.
+- Submit actual code/test evidence for implementation claims. A graded design answer is not the same as executed code.
+- **Next:** Pillar 2 uses L02 (feature boundary and repository injection).
 
 ## Lab evidence template
 

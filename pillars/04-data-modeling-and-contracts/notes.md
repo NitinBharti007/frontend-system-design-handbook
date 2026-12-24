@@ -218,4 +218,4 @@ Use explicit versions/ETags for concurrency: reject conflicting writes or reconc
 - [ ] Demonstrate structural sharing with identity assertions and compare cost with deep cloning.
 - [ ] Design a safe rename migration and test old/new payloads.
 
-[Next: API and Networking Engineering](../05-api-and-networking/README.md)
+[Next: API and Networking Engineering](../05-api-and-networking/notes.md)

@@ -2,6 +2,8 @@
 
 **Hypothetical estimates, not measurements.** Use decimal units.
 
+> **Scenario distinction:** This original worksheet uses 10,000 DAU, 40 requests/user/day and a 5× peak multiplier. The later evaluated Pillar 1 TaskSpace integrated lab uses **180 RPS normal peak, 240 RPS spike, 60 RPS/server, and 200 DB ops/s**. These are separate illustrative exercises, not contradictory measurements. See [Pillar 1 assessment results](../pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md).
+
 | Assumption | Value |
 | --- | ---: |
 | Daily active users | 10,000 |

@@ -45,7 +45,7 @@ A pillar is verified only when the learner:
 
 ## Next milestone
 
-**Pillar 2 — Application Architecture:** begin in-depth teaching, one integrated TaskSpace lab, and a separate 100-mark independent final assessment. Complete TaskSpace implementation and test evidence separately.
+**Pillar 2 — Application Architecture:** [study notes](pillars/02-application-architecture/notes.md) → [TaskSpace integrated 50-mark lab](engineering-labs/L02-application-architecture.md) → [CareFlow independent 100-mark assessment](pillars/02-application-architecture/assessment.md). Both remain unattempted; implementation evidence is separate. Complete TaskSpace implementation and test evidence separately.
 
 ## Evidence and assessments
 

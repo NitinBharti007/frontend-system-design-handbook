@@ -21,6 +21,12 @@ These are **optional practical challenge references** tied to the pillars, not 1
 | L15 | Interop/embedded integration | Feature detection, sandbox, validated postMessage, cross-tab cleanup | 7, 9 |
 | L16 | Reproducible failure and production plan | Test trace, sanitized log, SLO and rollback | 12 |
 
+## Full lab briefs and assessment status
+
+- **[L02 — TaskSpace Application Architecture: complete practical instructions](L02-application-architecture.md)** — scenario, prerequisites, deliverables, TypeScript tasks, failure tests, 50-mark rubric and submission format.
+- **L01:** historical Pillar 1 integrated design lab and independent assessment are recorded in [the reviewed results](../pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md); a standalone runnable implementation brief is not yet published.
+- **L03–L16:** **topic outlines only**. They are not yet self-contained instructions. Each must be expanded into a full scenario, starter contract, tasks, tests and rubric before being assigned. Do not mistake this index for a ready-to-run lab.
+
 ## How to use this list
 
 - During a pillar, open only the lab IDs assigned to that pillar.

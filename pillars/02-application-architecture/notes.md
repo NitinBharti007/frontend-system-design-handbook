@@ -151,17 +151,6 @@ Validate the external body before using the adapter. A repository can be mocked 
 
 **Where does validation go?** At untrusted boundaries before mapping data, with domain rules inside relevant business logic and authoritative enforcement on the server.
 
-## 9. Manual verification — pending
-
-- [ ] Draw TaskSpace modules and directed dependencies; identify three potential cycles.
-- [ ] Write a public index.ts model and define private paths; explain how to enforce the boundary.
-- [ ] Implement a task repository interface and two interchangeable implementations manually; run shared contract tests.
-- [ ] Separate task UI, server data access and presentation state; explain why each belongs where it is.
-- [ ] Record your reasoning in engineering decisions (discuss and practice in ChatGPT).
-
-[Next: State Management and Data Flow](../03-state-management-and-data-flow/notes.md)
-
-
 ## 10. Worked example: why a boundary matters in a real application
 
 Imagine TaskSpace has a board where a person drags a task from **To do** to **Done**. At first it seems simple: change the color of the card and update the status. But several responsibilities are involved:

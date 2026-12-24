@@ -21,7 +21,9 @@
 4. **Failure planning** means recalculating capacity with failed instances removed.
 5. **Trade-offs** require explaining why the chosen design meets requirements without unnecessary cost.
 
-**TaskSpace recall:** 80 average RPS × 3 peak factor = 240 peak RPS. At 100 safe RPS/server and an 80% target, three healthy servers are required; tolerating one failed server means provisioning four.
+**Example from an earlier worksheet (not the final assessed lab):** 80 average RPS × 3 peak factor = 240 peak RPS. At 100 safe RPS/server and an 80% target, three healthy servers are required; tolerating one failed server means provisioning four.
+
+**Final assessed TaskSpace scenario:** 240 peak RPS, 60 CPU-safe RPS/server, so 4 healthy servers or **5 for one-server failure tolerance**. The database is limited to 200 operations/s, so the 240 RPS spike needs DB load reduction or increased DB capacity.
 
 ## How to use this folder
 
@@ -30,6 +32,6 @@
 - **Before an interview:** Explain one trade-off aloud and justify it with assumptions.
 - **After completing a pillar:** Add only genuinely useful revision points. Avoid duplicating entire chapters.
 
-**Progress:** Pillar 1 guided practice is complete (16/16), but the TaskSpace lab and independent assessment are pending. **0/12 pillars are independently verified.** Other cross-pillar entries are reference material, not claims of completed learning.
+**Progress:** Pillar 1 guided practice (16/16), TaskSpace design lab (50/50), and EventFlow independent assessment (94/100) have passed. **1/12 pillars has passed its learning/design assessment; TaskSpace implementation remains unverified.** Other cross-pillar entries are reference material, not claims of completed learning.
 
 [View verified progress and evidence requirements](../PROGRESS.md).

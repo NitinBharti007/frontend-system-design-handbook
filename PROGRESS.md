@@ -4,13 +4,13 @@
 
 **Pillars with passed learning/design assessments: 1/12. Independent assessments passed: 1. TaskSpace implementations verified: 0.**
 
-Pillar 1 guided practice is **complete: 16 exercises passed**. The independent Pillar 1 assessment is now passed; this remains distinct from evidence of a deployed application.
+Pillar 1 historical guided practice was **16/16**, followed by the accelerated integrated lab and independent final assessment. The independent Pillar 1 assessment is now passed; this remains distinct from evidence of a deployed application.
 
 ## Pillar status
 
-| Pillar | Guided learning | Practical evidence | Independent assessment | Verified |
+| Pillar | Learning | Integrated lab / implementation | Independent final (100 marks) | Status |
 | --- | --- | --- | --- | --- |
-| 01 Requirements and Capacity Estimation | **16/16 guided exercises passed** | **Design lab 50/50 passed; code/test evidence pending** | **EventFlow 94/100 — passed** | Learning/design passed; implementation unverified |
+| 01 Requirements and Capacity Estimation | **In-depth learning completed** (earlier guided exercises: 16/16) | **Design lab 50/50 passed; code/test evidence pending** | **EventFlow 94/100 — passed** | Learning/design passed; implementation unverified |
 | 02 Application Architecture | Not started | Pending | Not taken | No |
 | 03 State Management and Data Flow | Not started | Pending | Not taken | No |
 | 04 Data Modeling and Contracts | Not started | Pending | Not taken | No |
@@ -23,31 +23,11 @@ Pillar 1 guided practice is **complete: 16 exercises passed**. The independent P
 | 11 Accessibility, Localization and UX | Not started | Pending | Not taken | No |
 | 12 Testing, Production and Advanced Architecture | Not started | Pending | Not taken | No |
 
-## Pillar 1 — guided exercise results
+## How we learn now — accelerated integrated pillars
 
-Scores below reflect guided and corrected attempts, **not independent assessment**.
+**The old guided micro-exercise sequence is finished.** We now study each pillar in depth with simple Hinglish explanations, practical examples, diagrams and TypeScript; complete one integrated TaskSpace lab; then take a separate unfamiliar **100-mark independent assessment** (pass mark **80/100**). We review corrections and track implementation evidence independently. No pillar is marked passed merely because notes exist.
 
-| Exercise | Topic | Latest score |
-| --- | --- | ---: |
-| 1 | Functional/non-functional requirements and constraints | 9.5/10 |
-| 2 | MoSCoW prioritization | 9.5/10 |
-| 3A | Measurable latency requirement | 9/10 |
-| 3B | RPM to average RPS | 10/10 |
-| 3C | Peak traffic estimate | 9.5/10 |
-| 3D | Minimum instances | 10/10 |
-| 3E | One-instance failure tolerance | 10/10 |
-| 3F | Initial logical storage | 10/10 |
-| 3G | Storage growth | 10/10 |
-| 3H | Bandwidth and unit conversion | 10/10 |
-| 3I | Read/write workload | 10/10 |
-| 3J | Concurrency and throughput | 10/10 (after correction) |
-| 3K | Utilization and headroom | 10/10 |
-| 3L | Capacity after one failure | 10/10 |
-| 3M | Growth and target utilization | 10/10 (guided steps) |
-| 3N | Average versus peak; server sizing | 10/10 |
-| 3O | Capacity trade-offs and safety margins | 9.5/10 (rounded from 9.5, 10, 9.5) |
-
-[Read the easy-to-follow study notes and worked examples](pillars/01-requirements-and-estimation/notes.md).
+**Pillar 1 history:** The earlier 16/16 guided exercises were completed before this learning-method change. They remain historical evidence, not a template or required step count for future pillars. The reviewed [Pillar 1 results](pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md) are **TaskSpace integrated design lab 50/50** and **EventFlow independent assessment 94/100**.
 
 ## Definition of complete
 
@@ -65,7 +45,7 @@ A pillar is verified only when the learner:
 
 ## Next milestone
 
-**Pillar 2 — Application Architecture:** begin full-depth learning and consolidated practical assessment. Complete TaskSpace implementation and test evidence separately.
+**Pillar 2 — Application Architecture:** begin in-depth teaching, one integrated TaskSpace lab, and a separate 100-mark independent final assessment. Complete TaskSpace implementation and test evidence separately.
 
 ## Evidence and assessments
 

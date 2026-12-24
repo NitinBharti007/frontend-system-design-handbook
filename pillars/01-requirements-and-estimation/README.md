@@ -1,11 +1,12 @@
 # 01 — Requirements and Capacity Estimation
 
-**Status:** Guided practice complete; TaskSpace lab and independent assessment still pending.
+**Status:** Guided practice complete (16/16); TaskSpace integrated design lab **50/50 passed**; independent EventFlow assessment **94/100 passed**. TaskSpace code and measured test evidence remain unverified.
 
 ## Start here
 
 
 - [Read the notes](notes.md) — simple explanations, worked examples, formulas, diagrams, and practice.
+- [Reviewed TaskSpace lab and EventFlow assessment](assessment-results-2026-12-24.md) — scores, calculations, feedback, caveats and revision actions.
 
 ## What this pillar covers
 

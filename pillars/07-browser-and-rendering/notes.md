@@ -40,6 +40,6 @@ Why is SSR not always faster? Explain server work, network, hydration, interacti
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Performance, Caching and Scalability](../08-performance-caching-and-scalability/README.md)
+[Next: Performance, Caching and Scalability](../08-performance-caching-and-scalability/notes.md)

@@ -40,6 +40,6 @@ How do you make a task board accessible without relying solely on drag-and-drop?
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Testing, Production and Advanced Architecture](../12-testing-production-advanced-architecture/README.md)
+[Next: Testing, Production and Advanced Architecture](../12-testing-production-advanced-architecture/notes.md)

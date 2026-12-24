@@ -40,6 +40,6 @@ Why does hiding a button not enforce authorization? Compare XSS, CSRF and CORS a
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Reliability, Real-Time and Offline Systems](../10-reliability-realtime-offline/README.md)
+[Next: Reliability, Real-Time and Offline Systems](../10-reliability-realtime-offline/notes.md)

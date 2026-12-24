@@ -4,7 +4,7 @@
 
 > **Start here:** You do not need previous system design experience. This guide explains each idea, why it matters, how to calculate it, and how to use it in a real design discussion.
 >
-> **Learning status:** Guided exercises 1, 2, and 3A–3O have been passed. The independent TaskSpace design lab and final assessment are still pending. All traffic and capacity figures in this guide are **illustrative assumptions**, not measured production results.
+> **Learning status:** Guided exercises 1, 2, and 3A–3O have been passed. The TaskSpace integrated design lab passed at 50/50 and the independent EventFlow final assessment passed at 94/100 on 24 December 2026. [See the assessment record](assessment-results-2026-12-24.md). TaskSpace implementation and performance measurements remain unverified. All traffic and capacity figures in this guide are **illustrative assumptions**, not measured production results.
 
 ## What you will learn
 

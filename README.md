@@ -10,7 +10,7 @@
 2. **Apply together:** Solve **one integrated TaskSpace engineering/design lab** covering the pillar's skills. Grade the complete submission and correct gaps. Implement and test code where the pillar calls for it.
 3. **Prove independently:** Take **one 100-mark unfamiliar scenario assessment** at the end of the pillar (pass mark **80/100**). Review mistakes, record results, and move forward. Track actual app implementation separately.
 
-**Jump back in:** [Pillar 1 notes](pillars/01-requirements-and-estimation/notes.md) · **[Pillar 2 notes — START HERE](pillars/02-application-architecture/notes.md)** · [Progress](PROGRESS.md)
+**Jump back in:** [Pillar 1 notes](pillars/01-requirements-and-estimation/notes.md) · **[Pillar 2 notes — START HERE](pillars/02-application-architecture/notes.md)** · [Pillar 2 lab](engineering-labs/L02-application-architecture.md) · [Pillar 2 assessment](pillars/02-application-architecture/assessment.md) · [Progress](PROGRESS.md)
 
 ## All 12 pillars
 
@@ -52,7 +52,7 @@ You can ignore the remaining project documents until a lesson or coding task lin
 | --- | --- |
 | A quick recap, mistakes, architecture decisions and interview questions | [One revision guide](revision/README.md) |
 | A specific formula | [Formula cheat sheet](revision/formulas.md) |
-| A coding challenge | [Engineering labs](engineering-labs/README.md) |
+| A coding challenge | [Engineering labs](engineering-labs/README.md) (only L02 currently has a complete standalone brief) |
 | A different interview scenario | [Case studies](case-studies/README.md) |
 | Mapping all original 38 chapters to pillars | [38-chapter coverage map](CURRICULUM-MAP.md) |
 | Detailed project planning or design decisions | [TaskSpace design notebook](project/README.md) |

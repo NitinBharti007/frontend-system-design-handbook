@@ -7,7 +7,7 @@ A focused reference for frontend system design, organized into twelve pillars. E
 | # | Pillar notes | Learning status |
 | --- | --- | --- |
 | 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/notes.md) | **Completed (learning assessment passed)** |
-| 02 | [Application Architecture](pillars/02-application-architecture/notes.md) | Next to study |
+| 02 | [Application Architecture](pillars/02-application-architecture/notes.md) | **Theory complete (8/8)** — guided practice and assessment pending |
 | 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/notes.md) | Not completed |
 | 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/notes.md) | Not completed |
 | 05 | [API and Networking Engineering](pillars/05-api-and-networking/notes.md) | Not completed |

@@ -4,7 +4,9 @@
 
 ## Start here
 
-- [Study notes](notes.md) — existing explanations and examples.
+- **[Step 1: Study notes](notes.md)** — explanations, diagrams and TypeScript examples.
+- **[Step 2: Complete the 50-mark TaskSpace lab](../../engineering-labs/L02-application-architecture.md)** — full scenario, code tasks, tests and grading rubric.
+- **[Step 3: Take the independent 100-mark assessment](assessment.md)** — CareFlow scenario, 10 questions and marking rubric. **Do not start until the lab is complete.**
 
 ## What this pillar covers
 
@@ -18,7 +20,7 @@
 
 ## How we will complete Pillar 2
 
-1. Learn boundaries, coupling, modular monolith, SOLID, MVC/MVP/MVVM, repositories and adapters through detailed Hinglish explanations, code and architecture diagrams.
+1. Learn boundaries, coupling, modular monolith, SOLID, MVC/MVP/MVVM, repositories and adapters through detailed explanations, code and architecture diagrams.
 2. Complete **one integrated TaskSpace architecture lab** covering module boundaries, interfaces, dependency direction, fake repository injection and testable decisions.
 3. Complete a **separate unfamiliar 100-mark architecture assessment**; pass at **80/100**, review corrections, and track code/test evidence separately.
 

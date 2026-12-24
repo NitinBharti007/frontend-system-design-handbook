@@ -40,6 +40,6 @@ How would you prevent a duplicate task when a creation request times out? Explai
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Component Architecture and UI Engineering](../06-component-architecture-and-ui/README.md)
+[Next: Component Architecture and UI Engineering](../06-component-architecture-and-ui/notes.md)

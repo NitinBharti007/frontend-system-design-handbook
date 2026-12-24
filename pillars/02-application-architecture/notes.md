@@ -1,261 +1,463 @@
 # 02 — Application Architecture
 
+> **Scope:** Frontend architecture fundamentals, styles, feature boundaries, dependencies, SOLID, presentation patterns, adapters, repositories, and architectural trade-offs.  
+> **Running example:** TaskSpace — a collaborative workspace, project, task, and Kanban-board application.  
+> **Status:** Eight theory topics documented. Guided architecture exercise and independent assessment remain pending.
 
-## 1. Boundaries, responsibilities and coupling
+## 1. Architecture fundamentals: boundaries, cohesion, and coupling
 
-A module has a business responsibility and exposes a small public contract. Internal implementation should change without forcing unrelated modules to change. High cohesion means related responsibilities stay together; low coupling means modules know little about each other's internals. Avoid splitting merely to create more files.
+Frontend architecture defines where responsibilities live, how modules collaborate, how data moves, and which parts can change independently. A directory tree is not an architecture by itself: dependency direction, ownership, and contracts determine whether the boundaries are real.
 
-Example: ShopHub Products owns catalog queries and ProductCard; Cart owns cart operations and quantity rules; Orders owns purchase records; Checkout coordinates the workflow. A generic Button does not read Cart's store.
+**High cohesion** means related behavior stays together. **Low coupling** means one module needs minimal knowledge of another's internals. **Separation of concerns** assigns different reasons for change to appropriate owners.
 
-## 2. Choose architecture based on delivery requirements
+TaskSpace example: **Tasks** owns task identity, status, assignment, and update operations. **Boards** owns Kanban presentation, column layout, drag interactions, and board-specific filtering. **Projects** owns project metadata. **Workspaces** owns workspace metadata and membership. A Board can request a task mutation through a Tasks contract; it must not mutate a private Tasks store.
 
-| Approach | Choose when | Trade-offs |
-| --- | --- | --- |
-| Basic monolith | Small/simple app, tight schedule | Easy build and release; boundaries may erode as scope grows |
-| Modular monolith | One deployment, multiple business features, growing team | Clear ownership with lower operational overhead; modules still share release lifecycle |
-| Micro frontends | Independent teams genuinely need independent delivery | Independent releases and ownership; shared auth, routing, design, dependencies, integration, monitoring and tests become harder |
+A useful architectural design sequence:
 
-For LearnHub with six modules and six engineers deploying together, a modular monolith is sensible. When four autonomous teams require independent deployments, evaluate domain-based route composition and incremental extraction, not a rewrite based solely on headcount. This does not require introducing micro frontends for TaskSpace.
+1. Define user journeys and functional/non-functional requirements.
+2. Identify business capabilities and authoritative data owners.
+3. Assign responsibilities and decide which concerns must be shared.
+4. Draw dependency arrows and define public contracts.
+5. Choose server/client boundaries and state ownership.
+6. Specify failure handling, testing, and enforcement.
+7. Revisit the design when measured complexity warrants change.
 
-## 3. Folder organization
+**Common mistake:** creating a separate file for every function. Cohesion is about responsibilities, not maximizing file count.
 
-Layered organization groups files by technical kind. Feature organization groups by domain. A hybrid groups business code within features, with internal layers as needed. Shared infrastructure belongs in truly generic locations.
+## 2. Architecture styles: monolith, modular monolith, micro frontends
+
+| Style | Strengths | Costs | Appropriate use |
+| --- | --- | --- | --- |
+| Basic monolith | One application, simple build and deployment | Can become tangled without discipline | Small scope or short-lived prototypes |
+| Modular monolith | One deployment with explicit business modules | Shared release lifecycle; boundaries require enforcement | TaskSpace's current team and domain |
+| Micro frontends | Independently owned/deployed frontend slices | Cross-app navigation, auth, state, design, versions, monitoring, performance, and integration complexity | Teams with proven independent release requirements |
+
+**TaskSpace decision:** begin with a **Next.js App Router modular monolith**. Workspaces, Projects, Tasks, Boards, Auth, and Activity are cohesive business capabilities. They need coordinated flows, but independent deployments are not an established requirement.
+
+Scale alone does not imply micro frontends. Consider extracting a domain only when organizational autonomy, release frequency, and integration economics justify the added overhead. A modular monolith is not an unstructured monolith; it is a deployment choice combined with strong source-code boundaries.
+
+## 3. Feature organization and module ownership
+
+Prefer business-feature organization over one giant global `components/`, `hooks/`, and `services/` directory. Internal technical layers can exist **inside** features when complexity justifies them.
 
 ```text
 src/
-  app/                     # routing, composition, layouts
+  app/
+    (auth)/login/page.tsx
+    (dashboard)/workspaces/[workspaceId]/projects/[projectId]/board/
+      page.tsx
+      loading.tsx
+      error.tsx
   features/
     auth/
     workspaces/
     projects/
     tasks/
       api/
+        task.schema.ts
+        task.adapter.ts
+        http-task.repository.ts
+      application/
+        task.repository.ts
+        get-board-tasks.ts
+        update-task-status.ts
+      model/task.ts
+      presentation/
+        task-card.vm.ts
+        TaskCard.tsx
+      client.ts
+      server.ts
+    boards/
       components/
-      model/
       hooks/
-      index.ts             # approved public interface
-    collaboration/
+      index.ts
+    activity/
   shared/
     ui/
-    api/
-    utils/
+    lib/
     config/
 ```
 
-This is a proposed example, not a required structure or existing codebase. Extract a reusable UI primitive only after its contract is clear. Keep domain-specific rules and types with the owning feature.
+This is a **proposed reference structure**, not an assertion that TaskSpace has been implemented.
+
+| Module | Owns | Does not own |
+| --- | --- | --- |
+| Auth | Session integration and authentication UX | Workspace-specific permission decisions in the browser |
+| Workspaces | Workspace identity, membership, roles | Task rendering |
+| Projects | Project lifecycle and metadata | Task status mutation |
+| Tasks | Task domain, assignment, status, task operations | Kanban layout |
+| Boards | Columns, drag/drop, board filters and interactions | Canonical task persistence |
+| Activity | Activity feed and history presentation | The authoritative task transaction |
+| Shared | Domain-neutral UI primitives and utilities | Business-feature rules |
+
+Authorization is always enforced by the trusted backend, regardless of frontend visibility rules.
+
+## 4. Dependencies, public contracts, and enforcement
+
+A dependency is created when one module needs another module's exports or behavior. Deep imports into another feature's private store, repository, or API implementation create implementation coupling.
 
 ```mermaid
 flowchart TD
-  App[App routes and composition] --> Board[Board feature]
-  Board --> Tasks[Tasks public API]
-  Board --> Members[Members public API]
-  Tasks --> Shared[Shared infrastructure and UI]
-  Members --> Shared
+  App[App routes / composition] --> Board[Boards]
+  App --> Projects[Projects]
+  App --> Activity[Activity]
+  Board --> TaskAPI[Tasks public contract]
+  Projects --> WorkspaceAPI[Workspaces public contract]
+  TaskAPI --> Shared[Shared utilities]
   Board --> Shared
+  Activity --> TaskAPI
 ```
 
-Arrows mean imports/dependencies. Shared must not depend on business features. Feature-to-feature dependencies should be intentional, acyclic and through public contracts.
+Arrows represent **source dependencies**, not the order of runtime network responses. The exact Activity-to-Tasks relationship depends on the chosen public contracts; Activity may instead consume an independent event API.
 
-## 4. Public interfaces, orchestration and enforcement
+**Boundary rules:** App composes features. Feature-to-feature imports use approved public entry points. Shared never imports business features. Avoid cycles. Server-only modules cannot be imported as runtime values into Client Components.
 
 ```ts
-// features/tasks/index.ts
-export { TaskCard } from "./components/TaskCard";
-export { useTasks } from "./hooks/useTasks";
-export type { Task } from "./model/task";
+// features/tasks/client.ts — client-safe public entry
+export { useUpdateTaskStatus } from "./hooks/use-update-task-status";
+export type { TaskStatus } from "./model/task";
+
+// features/tasks/server.ts — server-only composition
+import "server-only";
+export { createGetBoardTasks } from "./application/server-composition";
 ```
 
-A public entry point is an architectural convention, not access control. TypeScript erases type-only exports at runtime; it does not stop a developer importing an accessible private path. Lint boundaries, dependency graph analysis, typechecking, review and required CI checks are complementary: ESLint restricts imports, dependency-cruiser detects cycles, and tsc checks types.
+A public `index.ts` is a convention, **not access control**. Enforce it with lint boundary rules, dependency-cruiser cycle checks, code review, and required CI checks. Be careful with broad ESLint glob restrictions: they can accidentally block legitimate same-feature imports. Use path-aware boundary rules and test their configuration.
 
-If Lessons → Progress → Dashboard → Lessons, dependencies cycle. Redesign so Dashboard depends on Lessons and Progress; Lessons may depend on Progress's public contract, but Progress never imports Dashboard.
+**Circular dependency example:** Boards imports Tasks; Tasks imports Boards to derive column labels. Break the cycle by moving presentation labels into Boards while Tasks exposes domain status values.
 
-In a checkout workflow, a coordinator reads Cart, calls Orders to create an order, clears Cart only when appropriate confirmation arrives, then displays the result. A server owns authoritative transaction decisions. Avoid having independent features mutually call each other.
+**Dependency inversion:** a high-level use case depends on a stable `TaskRepository` contract, while the HTTP adapter implements that contract. Dependency injection is the technique of supplying the implementation; dependency inversion is the architectural dependency rule. They are related but not synonymous.
 
-## 5. SOLID with TypeScript
+## 5. SOLID principles applied to TaskSpace
 
-| Principle | Practical meaning | Example |
-| --- | --- | --- |
-| SRP | One focused reason to change | Page composes; API client fetches; task model validates |
-| OCP | Extend stable behavior through a contract | A new sorting strategy does not change the stable sort caller |
-| LSP | Substitutable implementations preserve behavioral promises | A mock repository must not report failed writes as success |
-| ISP | Require only what a consumer uses | TaskCard needs id, title and status, not entire workspace |
-| DIP | High-level logic depends on abstractions | Inject a repository instead of hard-coding fetch |
+SOLID originated in object-oriented design. Its ideas also apply to TypeScript functions, React components, hooks, and feature modules. Do not introduce classes or interfaces solely to demonstrate a principle.
+
+### S — Single Responsibility Principle
+
+A module should have one coherent **reason to change**, not necessarily one function. A `TaskBoard` that fetches raw JSON, maps DTOs, enforces task permissions, computes labels, persists updates, and renders columns has unrelated change drivers. Separate transport handling, domain behavior, presentation mapping, and rendering as appropriate.
+
+A small dialog can own both rendering and local open state if they serve one cohesive responsibility.
+
+### O — Open/Closed Principle
+
+Stable behavior can be extended through a strategy, configuration, or composition point.
 
 ```ts
-type Task = { id: string; title: string; status: "todo" | "done" };
-
-type TaskCardProps = Pick<Task, "id" | "title" | "status">;
+type Task = { id: string; title: string; priority: number };
 type TaskComparator = (a: Task, b: Task) => number;
 
-function sortTasks(tasks: readonly Task[], compare: TaskComparator): Task[] {
+function sortTasks(tasks: readonly Task[], compare: TaskComparator) {
   return [...tasks].sort(compare);
 }
 
-const byTitle: TaskComparator = (a, b) => a.title.localeCompare(b.title);
-const doneLast: TaskComparator = (a, b) =>
-  Number(a.status === "done") - Number(b.status === "done");
-
-interface TaskRepository {
-  getById(id: string): Promise<Task | null>;
-}
-
-function createTaskReader(repository: TaskRepository) {
-  return (id: string) => repository.getById(id);
-}
+const byTitle: TaskComparator = (a, b) =>
+  a.title.localeCompare(b.title);
+const byPriority: TaskComparator = (a, b) =>
+  a.priority - b.priority;
 ```
 
-Function injection is sufficient here; DI does not require classes or a framework. A concrete HTTP repository and an in-memory repository should share meaningful semantics (not-found vs errors). Test the common contract for both. Avoid abstractions created solely to satisfy SOLID vocabulary.
+New comparators do not require rewriting `sortTasks`. However, a small exhaustive switch is often clearer for a genuinely closed set. OCP is not a mandate to build plugin systems prematurely.
 
-## 6. MVC, MVP and MVVM
+### L — Liskov Substitution Principle
 
-- MVC: Model represents data/rules; View presents; Controller handles input and coordinates behavior.
-- MVP: Presenter explicitly updates a View interface after interacting with the Model.
-- MVVM: ViewModel exposes presentation state/actions and View observes that state.
-- React does not enforce any of them. A custom hook can be a ViewModel-inspired boundary exposing loading, error, data and actions; presentational components render props.
-
-```mermaid
-flowchart LR
-  API[Data source] --> Repo[Repository and adapter]
-  Repo --> M[Domain model]
-  M --> VM[ViewModel or custom hook]
-  VM --> V[React view]
-  V -->|User action| VM
-  VM -->|Intent| Repo
-```
-
-## 7. Repositories, adapters and contract safety
-
-A repository abstracts how data is acquired. An adapter translates external data to an internal model. A DTO is a transfer shape, a domain model represents meaningful business data, a presentation model contains UI-ready values. A TypeScript annotation does not validate runtime JSON.
+Implementations must preserve **behavioral promises**, not just structural TypeScript compatibility. If `getById` returns `null` for a missing task and rejects on operational failure, an HTTP repository and a fake repository must both follow that contract.
 
 ```ts
-type TaskDTO = { task_id: string; task_title: string; is_done: boolean };
-function toTask(dto: TaskDTO): Task {
-  return {
-    id: dto.task_id,
-    title: dto.task_title,
-    status: dto.is_done ? "done" : "todo",
-  };
-}
-```
-
-Validate the external body before using the adapter. A repository can be mocked for tests without exposing HTTP to presentation. If backend field names change, update validation and adapter rather than changing every card. For straightforward CRUD, direct validated query functions may be enough; add repositories where substitutability or multiple sources justify the complexity.
-
-## 8. Interview-ready answers
-
-**Why modular monolith?** Separate business modules and public interfaces support parallel work and maintenance while retaining one build and deployment. When independent release requirements outweigh integration cost, consider incremental micro frontend extraction.
-
-**How do you prevent cross-feature coupling?** Feature-owned contracts, generic shared primitives with no upward dependencies, orchestration at composition boundaries, static import restrictions, cycle checks and review.
-
-**What is LSP beyond compiling?** A replacement implementation must maintain expected behavior, including correct failure results and invariants. The same structural type alone does not guarantee this.
-
-**Where does validation go?** At untrusted boundaries before mapping data, with domain rules inside relevant business logic and authoritative enforcement on the server.
-
-## 10. Worked example: why a boundary matters in a real application
-
-Imagine TaskSpace has a board where a person drags a task from **To do** to **Done**. At first it seems simple: change the color of the card and update the status. But several responsibilities are involved:
-
-1. The **Board** knows which column is displayed and how drag-and-drop works. This is presentation behavior.
-2. The **Tasks** feature knows what a task is and exposes an operation for requesting a status change.
-3. The **API boundary** sends that request to the server and translates the response into a safe domain object.
-4. The **server** decides whether the current user is allowed to edit this task and whether the update is valid.
-5. The **React UI** shows a pending state, then confirms the result or explains a failure.
-
-Why not put everything inside `BoardCard.tsx`? Because a second screen, such as a task detail modal, would need the same update logic. Copying it would create two versions of the same business behavior. A small Tasks public API lets both screens use the same operation without knowing the network details.
-
-**Bad coupling:** Board imports `features/tasks/api/private-http-client.ts` and directly constructs a request. A future backend change forces Board to change.
-
-**Better boundary:** Board calls a Tasks public function, such as `updateTaskStatus({ taskId, status })`. Tasks owns validation and communication. Board owns interaction and display. The server remains authoritative.
-
-```ts
-type TaskStatus = "todo" | "in_progress" | "done";
-
-type UpdateTaskStatusInput = {
-  taskId: string;
-  status: TaskStatus;
-};
-
-// Public feature contract; implementation is deliberately hidden.
-type UpdateTaskStatus = (
-  input: UpdateTaskStatusInput
-) => Promise<{ id: string; status: TaskStatus }>;
-
-async function moveTask(
-  updateStatus: UpdateTaskStatus,
-  taskId: string,
-  nextStatus: TaskStatus
-) {
-  // The caller does not know whether the implementation uses fetch,
-  // a server action, or a test fake.
-  return updateStatus({ taskId, status: nextStatus });
-}
-```
-
-**Failure case:** Suppose the request times out. That does **not** prove the update failed. The server may have saved it and the response may have been lost. A robust interface can refetch the authoritative task or use a version/idempotency mechanism when required. Do not blindly retry a non-idempotent operation.
-
-## 11. Walk through dependency inversion without jargon
-
-Dependency inversion sounds complicated, but the idea is practical: *the important logic should not be tied to a specific external tool*.
-
-Imagine a reader that needs to load a task. If it calls `fetch()` internally, every test needs to intercept network requests. Instead, it accepts a tiny object that promises to provide tasks.
-
-```ts
-type Task = {
-  id: string;
-  title: string;
-  status: "todo" | "in_progress" | "done";
-};
-
 interface TaskReader {
   getById(id: string): Promise<Task | null>;
 }
 
-function createTaskService(reader: TaskReader) {
-  return {
-    async getTaskTitle(id: string): Promise<string> {
-      const task = await reader.getById(id);
-      if (!task) return "Task not found";
-      return task.title;
-    },
-  };
-}
-
-const fakeReader: TaskReader = {
+const fake: TaskReader = {
   async getById(id) {
     return id === "t1"
-      ? { id: "t1", title: "Write release notes", status: "todo" }
+      ? { id: "t1", title: "Design board", priority: 1 }
       : null;
   },
 };
-
-const service = createTaskService(fakeReader);
-service.getTaskTitle("t1").then(console.log);
 ```
 
-The fake is useful because it makes the result predictable. A real HTTP reader can implement the same interface. But **matching TypeScript types is not enough**: the fake and HTTP reader must agree about missing tasks and failures. If the fake returns `null` on a server error while the real reader throws, tests may hide a production bug. This is the practical meaning of the Liskov substitution principle.
+Contract tests should cover missing entities, failures, and invariants. A fake that silently turns server errors into `null` is not substitutable.
 
-**When not to add a repository:** If a small page has one straightforward, already validated query and no alternative data source or complex business behavior, a direct query function may be simpler. Architecture is about controlling change, not maximizing file count.
+### I — Interface Segregation Principle
 
-## 12. A step-by-step way to make architecture decisions
+Consumers should depend on the capabilities they need, not a giant `TaskManagementEverythingService`.
 
-When someone asks you to design a frontend, avoid starting with folders. Work in this order:
+```ts
+interface TaskReader {
+  getById(id: string): Promise<Task | null>;
+}
+interface TaskStatusWriter {
+  updateStatus(id: string, status: TaskStatus): Promise<Task>;
+}
+```
 
-1. **User journeys:** What must users actually accomplish? For TaskSpace: select a project, list tasks, edit status.
-2. **Source of truth:** Which system has final authority? The server owns saved tasks and permissions; the browser owns temporary interaction state.
-3. **Responsibilities:** Which feature should own each rule? Tasks owns task behavior; Board owns its visual arrangement.
-4. **Dependencies:** Which module needs which public contract? Draw arrows before writing imports.
-5. **Failure behavior:** What if a request is rejected, slow, duplicated, or returns malformed data?
-6. **Team and delivery constraints:** One small team shipping together usually benefits from a modular monolith before considering micro frontends.
-7. **Verification:** Can a test replace the network implementation? Can static checks detect cycles? Can a new feature reuse the public contract?
+A read-only task summary needs only `TaskReader`. Do not split an already cohesive small interface into dozens of one-method interfaces without a reason.
 
-**Common beginner mistake:** Treating `src/features/` as proof of modular architecture. A folder structure alone changes nothing if every feature imports every other feature's private files. The real architecture is the dependency graph and the ownership rules.
+### D — Dependency Inversion Principle
 
-**Another common mistake:** Thinking the frontend can guarantee authorization. A hidden Edit button is a UX choice, not security. The server must verify workspace membership and permissions for every protected operation.
+```ts
+interface TaskRepository {
+  findByProject(projectId: string): Promise<Task[]>;
+}
 
-## 13. Explain it in an interview
+class GetBoardTasks {
+  constructor(private readonly repository: TaskRepository) {}
 
-A useful answer is not “I use modular monolith because it is scalable.” Explain the situation and the trade-off:
+  async execute(projectId: string) {
+    const tasks = await this.repository.findByProject(projectId);
+    return {
+      todo: tasks.filter((task) => task.status === "todo"),
+      inProgress: tasks.filter((task) => task.status === "inProgress"),
+      done: tasks.filter((task) => task.status === "done"),
+    };
+  }
+}
+```
 
-> For TaskSpace, I would start with one React/Next.js application split into business features. Tasks owns task contracts, Board owns board interactions, and shared code contains only reusable infrastructure. Cross-feature imports go through public entry points. I would check dependency cycles and restricted imports in CI. This gives a small team manageable boundaries without micro-frontend deployment overhead. If independently deployed teams become a real requirement, I would evaluate extracting a boundary after measuring integration cost.
+A composition root supplies `HttpTaskRepository` in production and a fake in tests. The service has no dependency on `fetch` or HTTP response formats. This abstraction is justified when it protects meaningful logic or testing; trivial pure utilities do not need injection frameworks.
 
-The key is **why this design fits this problem**, not whether a fashionable architecture name appears in your answer.
+## 6. MVC, MVP, and MVVM in React and Next.js
 
+These patterns describe **responsibility separation inside a feature**; feature-based architecture describes **which business capability owns code**. They can coexist.
+
+| Pattern | Core roles | Frontend application | Risk |
+| --- | --- | --- | --- |
+| MVC | Model, View, Controller | A controller-like request coordinator invokes domain operations and selects a view | Oversized controller |
+| MVP | Model, View, Presenter | A presenter receives a View interface and orchestrates interactions | Excessive wiring for simple UI |
+| MVVM | Model, View, ViewModel | A custom hook or pure mapper exposes display-ready state and actions | Giant view-model hook |
+
+Classic MVC variants differ in whether the View observes the Model directly. Next.js routes and Server Actions are **not automatically** classic MVC controllers. A React custom hook is **not automatically** a ViewModel either.
+
+TaskSpace can use an MVVM-inspired presentation boundary:
+
+```ts
+type TaskCardVM = {
+  id: string;
+  title: string;
+  priorityLabel: string;
+  assigneeLabel: string;
+};
+
+function toTaskCardVM(task: Task): TaskCardVM {
+  return {
+    id: task.id,
+    title: task.title,
+    priorityLabel: task.priority === 1 ? "High" : "Normal",
+    assigneeLabel: task.assigneeName ?? "Unassigned",
+  };
+}
+```
+
+The React `TaskCard` renders the resulting values and does not know transport field names. A pure mapping function is often simpler than a class-based ViewModel.
+
+Use MVP-style presenters for genuinely complex presentation orchestration that benefits from explicit View contracts. Use composition and ordinary hooks for straightforward React screens.
+
+## 7. DTO validation, adapters, repositories, and application services
+
+Backend transport data is untrusted. TypeScript assertions do not validate JSON. Keep DTO, domain, and presentation models distinct when their representations or responsibilities differ.
+
+**Illustrative TaskSpace API response:**
+
+```json
+{
+  "task_id": "t101",
+  "project_id": "p1",
+  "task_title": "Build board",
+  "task_status": "IN_PROGRESS",
+  "priority_level": 1,
+  "assignee_name": null,
+  "due_date": null
+}
+```
+
+**Runtime validation with Zod 4:**
+
+```ts
+import { z } from "zod";
+
+const TaskDTOSchema = z.object({
+  task_id: z.string().min(1),
+  project_id: z.string().min(1),
+  task_title: z.string().min(1),
+  task_status: z.enum(["TODO", "IN_PROGRESS", "DONE"]),
+  priority_level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  assignee_name: z.string().nullable(),
+  due_date: z.iso.datetime().nullable(),
+});
+
+type TaskDTO = z.infer<typeof TaskDTOSchema>;
+type TaskStatus = "todo" | "inProgress" | "done";
+type Task = {
+  id: string;
+  projectId: string;
+  title: string;
+  status: TaskStatus;
+  priority: "high" | "medium" | "low";
+  assigneeName: string | null;
+  dueAt: Date | null;
+};
+
+const statusMap = {
+  TODO: "todo",
+  IN_PROGRESS: "inProgress",
+  DONE: "done",
+} as const;
+
+const priorityMap = {
+  1: "high",
+  2: "medium",
+  3: "low",
+} as const;
+
+function toTask(dto: TaskDTO): Task {
+  return {
+    id: dto.task_id,
+    projectId: dto.project_id,
+    title: dto.task_title,
+    status: statusMap[dto.task_status],
+    priority: priorityMap[dto.priority_level],
+    assigneeName: dto.assignee_name,
+    dueAt: dto.due_date ? new Date(dto.due_date) : null,
+  };
+}
+
+function parseTasks(body: unknown): Task[] {
+  const dtoList = z.array(TaskDTOSchema).parse(body);
+  return dtoList.map(toTask);
+}
+```
+
+A `TaskRepository` returns domain `Task[]`, not raw `TaskDTO[]`. An HTTP implementation handles fetching, response status, parsing, and mapping; an application service coordinates a use case such as grouping tasks by status; a presentation mapper formats labels for the card.
+
+```mermaid
+flowchart TD
+  API[Backend JSON] --> Validate[Zod runtime validation]
+  Validate --> DTO[Validated Task DTO]
+  DTO --> Adapter[DTO-to-domain adapter]
+  Adapter --> Domain[Task domain model]
+  Domain --> UseCase[Board use case]
+  UseCase --> VM[TaskCard presentation mapper]
+  VM --> UI[React TaskCard]
+```
+
+This diagram shows **conceptual data processing**. In source code the repository implementation usually encapsulates the fetch, validation, and adapter steps. The use case depends on the repository interface, not its HTTP implementation.
+
+**Failure semantics matter:** an empty task array is a successful empty result; a missing or inaccessible project is not the same as an empty board; a 500 is an operational error; an invalid DTO is a contract violation. Avoid swallowing every failure and returning `[]`.
+
+**Server safety:** validate access on the backend, use trusted API origins, avoid leaking credentials, sanitize diagnostics, and decide cache freshness explicitly. A server-only repository should use `import "server-only"`. Avoid exposing server-only runtime values through a client barrel. Dates and other values crossing server/client boundaries require deliberate serialization semantics; calendar due dates and deadline instants are not interchangeable.
+
+## 8. Complete TaskSpace architecture and trade-offs
+
+### Requirements and assumptions
+
+TaskSpace supports authentication, workspaces, projects, tasks, assignment, Kanban boards, collaboration, and activity history. Important quality requirements are responsive interactions, permission isolation, accessibility, recoverability, maintainability, and concurrency safety.
+
+**Illustrative planning assumptions, not measured production figures:** 25,000 daily active users, eight frontend developers, up to 1,000 tasks in a large project, and up to 100 active collaborators in a busy workspace.
+
+These assumptions justify module ownership, measured large-list strategies, and conflict-aware updates. They do **not** automatically justify micro frontends.
+
+### Server and client boundaries
+
+A Next.js Server Component can load the initial board through a server-side application service. A focused Client Component handles drag/drop, local selection, filters, and optimistic interactions.
+
+```text
+Server board page
+  -> authorized server data loader / application service
+  -> initial serializable board data
+  -> Client interactive board
+       -> BoardColumn
+       -> TaskCard
+       -> task mutation contract
+```
+
+Do not serialize huge data sets unnecessarily. For large boards, consider incremental loading, pagination, virtualization, and smaller payloads after measuring real bottlenecks.
+
+### State ownership
+
+| State | Default owner |
+| --- | --- |
+| Authoritative task data | Backend; TanStack Query or server data layer caches it |
+| Workspace and project selection | URL route parameters |
+| Shareable search and filters | URL search parameters |
+| Dragged task and hover state | Local component or hook |
+| Sidebar preference | Local state or small client store |
+| Authentication/session | Trusted authentication integration |
+| Mutation pending/error | Mutation or query layer |
+
+Avoid copying the entire TanStack Query cache into Zustand by default: two mutable copies create synchronization risk. Zustand is useful for genuinely client-owned shared state.
+
+### Optimistic updates and collaboration
+
+A drag/drop mutation may update the board optimistically, then reconcile with the backend. On failure, roll back or refetch authoritative data. If the outcome is unknown after a timeout, refetch before assuming failure. The backend should enforce permissions and concurrency rules.
+
+```ts
+type UpdateTaskStatusInput = {
+  taskId: string;
+  status: TaskStatus;
+  expectedVersion: number;
+};
+```
+
+A conditional update can reject stale versions (for example with HTTP 409). Atomic conflict detection must occur on the server; the frontend cannot guarantee it. The UI should explain conflicts and offer a safe recovery path.
+
+### Team collaboration
+
+A possible eight-developer allocation: two on Workspaces/Projects, two on Tasks, two on Boards, one on Auth/integration, one on shared UI/accessibility/quality. This is an example, not a mandated staffing plan. Public contract changes require coordination: adding a new task status may affect schemas, domain types, columns, filters, labels, and tests.
+
+### Architecture verification and CI
+
+Recommended pull-request checks:
+
+1. Install dependencies with a pinned package manager/lockfile.
+2. Run TypeScript typechecking.
+3. Run linting and import-boundary rules.
+4. Run dependency-cycle checks.
+5. Run unit, component, and contract tests.
+6. Run the Next.js production build.
+7. Require review for public-contract changes.
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm exec depcruise src --config dependency-cruiser.config.cjs
+```
+
+These commands are **illustrative**; scripts and dependency-cruiser configuration must exist in the actual project before running them.
+
+Test Zod with valid/invalid payloads, adapters with enum/date cases, repository implementations against shared behavior contracts, application services using fake repositories, presentation mappers as pure functions, React components for accessible rendering, and the board flow with integration/E2E tests.
+
+### Decision record
+
+| Decision | Choice | Revisit when |
+| --- | --- | --- |
+| Architecture | Modular monolith | Teams genuinely require independent deployment |
+| Modules | Business-feature ownership | Ownership boundaries repeatedly conflict |
+| Cross-feature use | Public contracts | Contracts become too broad or cyclic |
+| Server data | Server loading and/or TanStack Query | Freshness, cache, and interaction needs change |
+| Client state | Local first; Zustand selectively | Multiple distant consumers need shared client-owned state |
+| API safety | Runtime validation and adapters where valuable | Backend contract or validation guarantees change |
+| Presentation | Focused components and pure ViewModels | UI behavior becomes complex enough for a presenter |
+| Concurrency | Backend-authoritative conditional updates | Collaboration requirements or conflict model change |
+
+## 9. Common pitfalls and engineering checklist
+
+- **Folders without enforced boundaries:** private deep imports undermine modularity.
+- **Giant global store:** mixes server state, URL state, local UI state, and domain state.
+- **DTOs rendered directly:** transport changes spread across UI components.
+- **Type assertions used as validation:** malformed JSON reaches business logic.
+- **Every feature forced into five layers:** boilerplate obscures simple behavior.
+- **Frontend-only permissions:** hiding controls is not authorization.
+- **Optimistic UI without rollback:** rejected updates appear saved.
+- **Deep cloning everything:** destroys useful reference stability and can increase rendering work.
+- **Micro frontends chosen for scale alone:** operational complexity without clear autonomy benefit.
+- **Unclear error semantics:** missing data, malformed responses, and server failures become indistinguishable.
+
+Before accepting an architecture, verify: responsibility ownership, source of truth, dependency direction, public contracts, runtime validation, server/client separation, permission authority, failure and conflict behavior, testing seams, and CI enforcement.
+
+## 10. Summary
+
+A maintainable frontend architecture is a collection of explicit decisions about **ownership, dependency direction, state authority, runtime boundaries, and failure behavior**. For TaskSpace, a feature-based Next.js modular monolith provides a strong default. SOLID helps keep modules changeable, MVC/MVP/MVVM offer alternative presentation separations, and repository/adapter layers protect application behavior from external contracts when that complexity is justified.
+
+**Study coverage:** eight theory topics complete. **Learning milestone:** Pillar 2 remains in progress until guided TaskSpace architecture practice and the independent assessment are completed.

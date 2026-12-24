@@ -649,8 +649,8 @@ Try these questions **without looking at the answers above**:
 These notes capture **guided learning**, not a completed independent design.
 
 - [x] Requirements, prioritization, traffic, storage, bandwidth, concurrency, and capacity trade-off exercises.
-- [ ] **TaskSpace practical design lab:** independently define requirements, estimates, and failure assumptions.
-- [ ] **Independent 100-mark assessment:** demonstrate the reasoning without step-by-step hints.
-- [ ] Review mistakes and record actual evidence in [PROGRESS.md](../../PROGRESS.md).
 
-For broader Pillar 1 material, see the pillar overview (discuss and practice in ChatGPT). For additional formulas, see the revision reference (discuss and practice in ChatGPT).
+
+
+
+For exercises, projects, case studies and assessments, continue in ChatGPT. This repository contains learning notes only.

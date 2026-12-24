@@ -29,7 +29,7 @@
 | 11 Accessibility, Localization and UX | [Notes](pillars/11-accessibility-localization-ux/notes.md) | Not assessed |
 | 12 Testing, Production and Advanced Architecture | [Notes](pillars/12-testing-production-advanced-architecture/notes.md) | Not assessed |
 
-*Some later-pillar notes are reference material, not yet fully taught or assessed. We will expand them to full depth during learning.*
+***Important:** Pillars 5–12 currently contain short reference outlines, **not full lessons**. Pillars 2–4 have more developed notes, but are not yet assessed. We will expand and teach each pillar before marking it complete.*
 
 ## Pillar 1 — What you finished
 
@@ -50,7 +50,7 @@ You can ignore the remaining project documents until a lesson or coding task lin
 
 | When you need... | Open |
 | --- | --- |
-| A quick recap before an interview | [Revision](revision/README.md) |
+| A quick recap, mistakes, architecture decisions and interview questions | [One revision guide](revision/README.md) |
 | A specific formula | [Formula cheat sheet](revision/formulas.md) |
 | A coding challenge | [Engineering labs](engineering-labs/README.md) |
 | A different interview scenario | [Case studies](case-studies/README.md) |

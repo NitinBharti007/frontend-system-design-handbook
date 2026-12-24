@@ -1,6 +1,5 @@
 # 02 — Application Architecture
 
-**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
 
 ## 1. Boundaries, responsibilities and coupling
 
@@ -260,5 +259,3 @@ A useful answer is not “I use modular monolith because it is scalable.” Expl
 
 The key is **why this design fits this problem**, not whether a fashionable architecture name appears in your answer.
 
----
-**Study note:** All hands-on exercises, labs, case studies and independent assessments for this pillar are conducted in ChatGPT. This GitHub file is only an explanation and reference, not a to-do list.

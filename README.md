@@ -1,6 +1,6 @@
 # Frontend System Design — Notes Only
 
-This repository is a **simple study notebook**. It contains only the 12 pillar notes and a progress tracker. **All guided teaching, questions, engineering labs, case studies, coding exercises, independent assessments and grading happen in ChatGPT, not in this GitHub repository.** Nothing here is a task checklist.
+A focused reference for frontend system design, organized into twelve pillars. Each chapter explains fundamental concepts, engineering decisions, and practical applications.
 
 ## Read the notes
 
@@ -21,10 +21,10 @@ This repository is a **simple study notebook**. It contains only the 12 pillar n
 
 ## How to use
 
-Open the pillar you want to understand. Read its explanations slowly and try examples in your own editor. Ask questions, request live examples, and do all practice and assessments **in our ChatGPT conversation**. This repository is not an application and does not contain runnable lab projects.
+Start with the first pillar and move through the chapters in order. Study the explanations, trace the examples, and experiment with the TypeScript snippets in your own development environment.
 
-**Quality standard for notes:** beginner-friendly, detailed explanations in simple language; define unfamiliar terms, show real-world examples, diagrams and TypeScript where useful, explain why/how and trade-offs, failure cases and common mistakes. Avoid short bullet-only outlines as finished lessons.
+**Quality standard for notes:** clear explanations of core concepts, real-world examples, diagrams, TypeScript implementations, trade-offs, failure cases, and common pitfalls.
 
-**Important:** Pillar 1 has detailed notes. Pillars 2–4 have existing reference notes that need further expansion; Pillars 5–12 currently have short outlines and **are not yet complete long-form lessons**. They will be expanded as each topic is taught. A note's existence does not mean its pillar is completed.
+**Important:** The chapters are being expanded progressively. Some later chapters currently provide introductory coverage and will be developed into full-length reference material.
 
 [View pillar progress](PROGRESS.md).

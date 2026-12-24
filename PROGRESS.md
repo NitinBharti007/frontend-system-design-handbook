@@ -1,6 +1,6 @@
 # Pillar Progress
 
-**Updated: 24 December 2026**. This file tracks **learning completion only**. Labs, case studies, scores breakdowns, project plans, code and assessments live in ChatGPT, not this repository.
+**Updated: 24 December 2026**. A concise overview of completed and upcoming pillars.
 
 | # | Pillar | Status |
 | --- | --- | --- |
@@ -17,4 +17,4 @@
 | 11 | [Accessibility, Localization and UX](pillars/11-accessibility-localization-ux/notes.md) | Not completed |
 | 12 | [Testing, Production and Advanced Architecture](pillars/12-testing-production-advanced-architecture/notes.md) | Not completed |
 
-**Completed: 1/12.** Pillar 1 learning/design assessment passed; this does **not** claim implementation or deployment. All remaining pillars are uncompleted. We update this table only after a pillar is actually assessed in chat and passed. Notes and outline availability are not completion evidence.
+**Completed: 1/12.** Pillar 1 is complete. Remaining pillars are in progress or awaiting completion.

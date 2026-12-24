@@ -1,16 +1,16 @@
 # Learning progress — fresh start
 
-**Reset:** 22 December 2026. **Updated:** 23 December 2026.
+**Reset:** 22 December 2026. **Updated:** 24 December 2026.
 
-**Verified pillars: 0/12. Independent assessments passed: 0. TaskSpace implementations verified: 0.**
+**Pillars with passed learning/design assessments: 1/12. Independent assessments passed: 1. TaskSpace implementations verified: 0.**
 
-Pillar 1 guided practice is **complete: 16 exercises passed**. This is provisional learning progress, not an independent assessment or evidence of a deployed application.
+Pillar 1 guided practice is **complete: 16 exercises passed**. The independent Pillar 1 assessment is now passed; this remains distinct from evidence of a deployed application.
 
 ## Pillar status
 
 | Pillar | Guided learning | Practical evidence | Independent assessment | Verified |
 | --- | --- | --- | --- | --- |
-| 01 Requirements and Capacity Estimation | **16/16 guided exercises passed** | TaskSpace design lab pending | Not taken | No |
+| 01 Requirements and Capacity Estimation | **16/16 guided exercises passed** | **Design lab 50/50 passed; code/test evidence pending** | **EventFlow 94/100 — passed** | Learning/design passed; implementation unverified |
 | 02 Application Architecture | Not started | Pending | Not taken | No |
 | 03 State Management and Data Flow | Not started | Pending | Not taken | No |
 | 04 Data Modeling and Contracts | Not started | Pending | Not taken | No |
@@ -61,16 +61,17 @@ A pillar is verified only when the learner:
 6. Reviews clear, easy-to-follow English notes and revision formulas.
 7. Records links and reviewer feedback below.
 
-**No evidence means no verified completion.** Guided scores never substitute for independent work.
+**Evidence remains required for implementation verification.** The Pillar 1 design lab and independent assessment are recorded, but they do not substitute for manual implementation and measured tests.
 
 ## Next milestone
 
-**TaskSpace Practical System Design Lab — Step 1: Requirements Discovery.** Then complete capacity estimates, failure planning, an independent 100-mark assessment, and review.
+**Pillar 2 — Application Architecture:** begin full-depth learning and consolidated practical assessment. Complete TaskSpace implementation and test evidence separately.
 
 ## Evidence and assessments
 
 | Date | Pillar | Deliverable | Evidence / link | Review |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | Pending |
+| 2026-12-24 | 01 | TaskSpace integrated design lab | [Assessment record](pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md) | 50/50 passed; design only |
+| 2026-12-24 | 01 | EventFlow independent assessment | [Assessment record](pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md) | 94/100 passed; threshold 80 |
 
-No TaskSpace implementation, independent assessment or measured performance has been verified yet. Dates in any roadmap are planning targets, not automatic completion claims.
+The independent Pillar 1 assessment has been reviewed and passed. No TaskSpace implementation or measured performance has been verified yet. Dates in any roadmap are planning targets, not automatic completion claims.

@@ -5,7 +5,7 @@
 | # | Pillar | Status |
 | --- | --- | --- |
 | 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/notes.md) | **Completed** — independent assessment passed (94/100) |
-| 02 | [Application Architecture](pillars/02-application-architecture/notes.md) | **Next** — not completed |
+| 02 | [Application Architecture](pillars/02-application-architecture/notes.md) | **In progress** — all 8 theory lessons covered; guided TaskSpace exercise and independent assessment pending |
 | 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/notes.md) | Not completed |
 | 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/notes.md) | Not completed |
 | 05 | [API and Networking Engineering](pillars/05-api-and-networking/notes.md) | Not completed |

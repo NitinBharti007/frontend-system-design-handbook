@@ -4,7 +4,7 @@
 
 > **Start here:** You do not need previous system design experience. This guide explains each idea, why it matters, how to calculate it, and how to use it in a real design discussion.
 >
-> **Learning status:** Guided exercises 1, 2, and 3A–3O have been passed. The TaskSpace integrated design lab passed at 50/50 and the independent EventFlow final assessment passed at 94/100 on 24 December 2026. [See the assessment record](assessment-results-2026-12-24.md). TaskSpace implementation and performance measurements remain unverified. All traffic and capacity figures in this guide are **illustrative assumptions**, not measured production results.
+> **Learning status:** Guided exercises 1, 2, and 3A–3O have been passed. The TaskSpace integrated design lab passed at 50/50 and the independent EventFlow final assessment passed at 94/100 on 24 December 2026. See the assessment record (discuss and practice in ChatGPT). TaskSpace implementation and performance measurements remain unverified. All traffic and capacity figures in this guide are **illustrative assumptions**, not measured production results.
 
 ## What you will learn
 
@@ -649,8 +649,8 @@ Try these questions **without looking at the answers above**:
 These notes capture **guided learning**, not a completed independent design.
 
 - [x] Requirements, prioritization, traffic, storage, bandwidth, concurrency, and capacity trade-off exercises.
-- [ ] **TaskSpace practical design lab:** independently define requirements, estimates, and failure assumptions.
-- [ ] **Independent 100-mark assessment:** demonstrate the reasoning without step-by-step hints.
-- [ ] Review mistakes and record actual evidence in [PROGRESS.md](../../PROGRESS.md).
 
-For broader Pillar 1 material, see the [pillar overview](README.md). For additional formulas, see the [revision reference](../../revision/formulas.md).
+
+
+
+For exercises, projects, case studies and assessments, continue in ChatGPT. This repository contains learning notes only.

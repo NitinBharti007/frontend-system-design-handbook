@@ -205,4 +205,4 @@ Guest cart merge: send validated product IDs/quantities, apply a defined additiv
 - [ ] Simulate out-of-order search results, concurrent task changes and a timeout after successful save.
 - [ ] Explain cache scoping when switching users and workspaces.
 
-[Next: Data Modeling and Contracts](../04-data-modeling-and-contracts/README.md)
+[Next: Data Modeling and Contracts](../04-data-modeling-and-contracts/notes.md)

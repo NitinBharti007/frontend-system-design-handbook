@@ -40,6 +40,6 @@ How do browser HTTP cache and TanStack Query cache differ? Explain where staleTi
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Security, Authentication and Authorization](../09-security-authentication-authorization/README.md)
+[Next: Security, Authentication and Authorization](../09-security-authentication-authorization/notes.md)

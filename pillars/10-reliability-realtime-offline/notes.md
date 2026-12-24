@@ -40,6 +40,6 @@ What happens when both users move the same card while one is offline? Describe v
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Accessibility, Localization and UX](../11-accessibility-localization-ux/README.md)
+[Next: Accessibility, Localization and UX](../11-accessibility-localization-ux/notes.md)

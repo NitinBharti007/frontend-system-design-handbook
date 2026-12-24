@@ -40,6 +40,6 @@ When should a generic component be headless rather than feature-specific? Explai
 - Failure and security handling:
 - Actual test results / commit links:
 
-[Handbook](../../README.md) · [Progress](../../PROGRESS.md)
+[Handbook](../../notes.md) · [Progress](../../PROGRESS.md)
 
-[Next: Browser and Rendering Architecture](../07-browser-and-rendering/README.md)
+[Next: Browser and Rendering Architecture](../07-browser-and-rendering/notes.md)

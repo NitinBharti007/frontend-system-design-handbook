@@ -1,14 +1,14 @@
 # Frontend System Design — Learn by Pillars
 
-**Start with the notes.** This is a study handbook, not a running app. Follow the 12 pillars in order. Every pillar has one main lesson, then practice, assessment and short revision. You do **not** need to read every folder.
+**Start with the notes.** This is a study handbook, not a running app. Follow the 12 pillars in order. Each pillar is taught in depth using an **accelerated integrated-learning format**, not a long sequence of separately graded guided micro-exercises. You do **not** need to read every folder.
 
 > **Current position:** Pillar 1 learning/design **passed** (TaskSpace lab **50/50**, EventFlow final **94/100**). **Next: Pillar 2 — Application Architecture.** TaskSpace implementation and measured tests are not yet verified.
 
 ## Your learning path — only 3 steps
 
-1. **Learn:** Open the next pillar's **Notes**. Read the full explanations and work through examples.
-2. **Practice:** Complete its consolidated scenario/lab and the independent assessment in the learning conversation. Do not treat example answers as your submission.
-3. **Review:** Check [your progress](PROGRESS.md) and revise mistakes. Move to the next pillar after passing (80/100).
+1. **Understand deeply:** Study a pillar through full explanations, Hinglish examples, diagrams, TypeScript, trade-offs and short comprehension checks. The notes are the reference, not a mandatory one-question-at-a-time worksheet.
+2. **Apply together:** Solve **one integrated TaskSpace engineering/design lab** covering the pillar's skills. Grade the complete submission and correct gaps. Implement and test code where the pillar calls for it.
+3. **Prove independently:** Take **one 100-mark unfamiliar scenario assessment** at the end of the pillar (pass mark **80/100**). Review mistakes, record results, and move forward. Track actual app implementation separately.
 
 **Jump back in:** [Pillar 1 notes](pillars/01-requirements-and-estimation/notes.md) · **[Pillar 2 notes — START HERE](pillars/02-application-architecture/notes.md)** · [Progress](PROGRESS.md)
 
@@ -61,4 +61,4 @@ These are **supporting references, not extra chapters you must read in sequence*
 
 ## Progress rules
 
-The pass threshold for independent pillar assessments is **80/100**. A passed design exercise does not prove an app is built. Record implementation/tests separately. Target: finish core learning by **5 January 2027**, then continue deeper practice as needed. [See accurate scores and evidence](PROGRESS.md).
+**Current learning method: accelerated deep learning, not the previous guided micro-question sequence.** Previous 16/16 guided exercises are historical Pillar 1 evidence only; they are not the format for Pillars 2–12. The pass threshold for independent pillar assessments is **80/100**. A passed design exercise does not prove an app is built. Record implementation/tests separately. Target: finish core learning by **5 January 2027**, then continue deeper practice as needed. [See accurate scores and evidence](PROGRESS.md).

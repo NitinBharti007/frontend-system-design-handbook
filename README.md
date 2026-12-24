@@ -1,65 +1,64 @@
-# Frontend System Design Handbook
+# Frontend System Design — Learn by Pillars
 
-A practical learning handbook by Nitin Bharti: design, build, measure, explain and improve frontend systems using React and TypeScript. This repository contains documentation only. No application, dependencies, hosted demo or deployment is included.
+**Start with the notes.** This is a study handbook, not a running app. Follow the 12 pillars in order. Every pillar has one main lesson, then practice, assessment and short revision. You do **not** need to read every folder.
 
-## How to use this handbook
+> **Current position:** Pillar 1 learning/design **passed** (TaskSpace lab **50/50**, EventFlow final **94/100**). **Next: Pillar 2 — Application Architecture.** TaskSpace implementation and measured tests are not yet verified.
 
-Start with a requirement, draw the architecture, decide ownership and contracts, implement a thin working slice manually in a separate project, test failures, measure results, and record why the design was chosen. Learn the underlying mechanism before relying on a library. The goal is to be able to design and defend trade-offs in an interview and a real project, not just memorize terminology.
+## Your learning path — only 3 steps
 
-**Progress: 1/12 pillars passed at the learning/design assessment level; 0/12 with verified implementation evidence.** Pillar 1 guided practice is complete (**16/16 exercises passed**), the TaskSpace integrated design lab scored **50/50**, and the independent EventFlow assessment scored **94/100** (pass mark 80). No TaskSpace implementation or deployment has been verified. [Read the Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/notes.md). The Pillar 1 independent assessment is documented; no TaskSpace implementation has been verified. Earlier notes remain optional study references.
+1. **Learn:** Open the next pillar's **Notes**. Read the full explanations and work through examples.
+2. **Practice:** Complete its consolidated scenario/lab and the independent assessment in the learning conversation. Do not treat example answers as your submission.
+3. **Review:** Check [your progress](PROGRESS.md) and revise mistakes. Move to the next pillar after passing (80/100).
 
-## Twelve learning pillars
+**Jump back in:** [Pillar 1 notes](pillars/01-requirements-and-estimation/notes.md) · **[Pillar 2 notes — START HERE](pillars/02-application-architecture/notes.md)** · [Progress](PROGRESS.md)
 
-| # | Pillar | Knowledge status | Practical evidence |
-| --- | --- | --- | --- |
-| 01 | [Requirements and Capacity Estimation](pillars/01-requirements-and-estimation/README.md) | **Passed: lab 50/50; independent assessment 94/100** | Design reviewed; implementation/tests not verified |
-| 02 | [Application Architecture](pillars/02-application-architecture/README.md) | Not started | Not started |
-| 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/README.md) | Not started | Not started |
-| 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/README.md) | Not started | Not started |
-| 05 | [API and Networking Engineering](pillars/05-api-and-networking/README.md) | Planned | Not started |
-| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/README.md) | Planned | Not started |
-| 07 | [Browser and Rendering Architecture](pillars/07-browser-and-rendering/README.md) | Planned | Not started |
-| 08 | [Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/README.md) | Planned | Not started |
-| 09 | [Security, Authentication and Authorization](pillars/09-security-authentication-authorization/README.md) | Planned | Not started |
-| 10 | [Reliability, Real-Time and Offline Systems](pillars/10-reliability-realtime-offline/README.md) | Planned | Not started |
-| 11 | [Accessibility, Localization and UX](pillars/11-accessibility-localization-ux/README.md) | Planned | Not started |
-| 12 | [Testing, Production and Advanced Architecture](pillars/12-testing-production-advanced-architecture/README.md) | Planned | Not started |
+## All 12 pillars
 
-## Project: TaskSpace
+| Pillar | Read the lesson | Status |
+| --- | --- | --- |
+| 01 Requirements and Capacity Estimation | [Notes](pillars/01-requirements-and-estimation/notes.md) | **Passed — 94/100** |
+| 02 Application Architecture | [Notes](pillars/02-application-architecture/notes.md) | **Next** |
+| 03 State Management and Data Flow | [Notes](pillars/03-state-management-and-data-flow/notes.md) | Not assessed |
+| 04 Data Modeling and Contracts | [Notes](pillars/04-data-modeling-and-contracts/notes.md) | Not assessed |
+| 05 API and Networking | [Notes](pillars/05-api-and-networking/notes.md) | Not assessed |
+| 06 Component Architecture and UI | [Notes](pillars/06-component-architecture-and-ui/notes.md) | Not assessed |
+| 07 Browser and Rendering | [Notes](pillars/07-browser-and-rendering/notes.md) | Not assessed |
+| 08 Performance, Caching and Scalability | [Notes](pillars/08-performance-caching-and-scalability/notes.md) | Not assessed |
+| 09 Security and Authorization | [Notes](pillars/09-security-authentication-authorization/notes.md) | Not assessed |
+| 10 Reliability, Realtime and Offline | [Notes](pillars/10-reliability-realtime-offline/notes.md) | Not assessed |
+| 11 Accessibility, Localization and UX | [Notes](pillars/11-accessibility-localization-ux/notes.md) | Not assessed |
+| 12 Testing, Production and Advanced Architecture | [Notes](pillars/12-testing-production-advanced-architecture/notes.md) | Not assessed |
 
-TaskSpace is a **proposed** multi-user project and task management application. It will be developed separately from this handbook. Start with a small vertical slice before adding collaboration, offline behavior or advanced features.
+*Some later-pillar notes are reference material, not yet fully taught or assessed. We will expand them to full depth during learning.*
 
-- [Project overview](project/README.md)
-- [Requirements and acceptance criteria](project/requirements.md)
-- [Capacity estimation](project/capacity-estimation.md)
-- [Architecture](project/architecture.md)
-- [Data model](project/data-model.md)
-- [API contracts](project/api-contracts.md)
-- [State ownership](project/state-ownership.md)
-- [Engineering decisions (ADRs)](project/engineering-decisions.md)
-- [Performance evidence report](project/performance-report.md)
-- [Testing strategy](project/testing-strategy.md)
+## Pillar 1 — What you finished
 
-## Study notes
+- [Full notes and examples](pillars/01-requirements-and-estimation/notes.md)
+- [Your graded TaskSpace lab and EventFlow assessment](pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md)
+- [Five-minute revision and formulas](revision/README.md)
 
-Each pillar uses clear, simple English and includes concepts, worked formulas, assumptions, examples, trade-offs, common mistakes and interview preparation. Notes document learning, not proof of implementation. Start with [Pillar 1 guided capacity notes](pillars/01-requirements-and-estimation/notes.md); later pillars will receive notes as their content is taught and reviewed.
+## TaskSpace — The practical project
 
-## Practical learning and revision
+**TaskSpace** is the app we plan to build while learning: workspaces, projects, tasks, search and status updates. It is **not implemented in this repository**.
 
-- [Fresh-start progress and assessments](PROGRESS.md)
-- [Pillar 1 assessed lab and independent exam](pillars/01-requirements-and-estimation/assessment-results-2026-12-24.md)
-- [Engineering labs](engineering-labs/README.md)
-- [System design case studies](case-studies/README.md)
-- [Quick revision](revision/README.md)
-- [Capacity formulas](revision/formulas.md)
-- [Decision-making guide](revision/architecture-cheatsheet.md)
-- [Common mistakes](revision/common-mistakes.md)
-- [Interview questions](revision/interview-questions.md)
-- [Original curriculum coverage map](CURRICULUM-MAP.md)
+- [What to build, in what order, and what counts as done](project/README.md)
+- [Design reference and API/data contracts](project/architecture.md)
 
-## Evidence standard
+You can ignore the remaining project documents until a lesson or coding task links to them.
 
-Every pillar should ultimately contain: problem, requirements, design diagram, TypeScript examples, alternatives and trade-offs, failure handling, a manual exercise, tests or measurements, and an interview explanation. Record actual evidence links in `PROGRESS.md` after completing work. Previous learning scores are not carried over. Notes and illustrative code do **not** establish independent implementation or production readiness. A passed design assessment and verified implementation are tracked separately; Pillar 1 has passed the former, not the latter.
+## Optional tools — open only when needed
 
-The learning target is **5 January 2027** for core practical coverage and a working TaskSpace slice; advanced topics may require additional practice. TypeScript continues in parallel.
+| When you need... | Open |
+| --- | --- |
+| A quick recap before an interview | [Revision](revision/README.md) |
+| A specific formula | [Formula cheat sheet](revision/formulas.md) |
+| A coding challenge | [Engineering labs](engineering-labs/README.md) |
+| A different interview scenario | [Case studies](case-studies/README.md) |
+| Mapping all original 38 chapters to pillars | [38-chapter coverage map](CURRICULUM-MAP.md) |
+| Detailed project planning or design decisions | [TaskSpace design notebook](project/README.md) |
 
+These are **supporting references, not extra chapters you must read in sequence**. We keep them because they support later pillars; they should not compete with the notes.
+
+## Progress rules
+
+The pass threshold for independent pillar assessments is **80/100**. A passed design exercise does not prove an app is built. Record implementation/tests separately. Target: finish core learning by **5 January 2027**, then continue deeper practice as needed. [See accurate scores and evidence](PROGRESS.md).

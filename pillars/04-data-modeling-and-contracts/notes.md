@@ -4,7 +4,7 @@
 
 > **Start here:** A data model describes what information your application understands and how different pieces relate. Start with the examples below, then read the deeper reference and TaskSpace source walkthrough later in this chapter.
 >
-> **Learning status:** TaskSpace implementation merged in [PR #5](https://github.com/NitinBharti007/taskspace/pull/5) with passing CI. Independent assessment and advanced backend versioning exercises remain pending.
+> **Learning status:** TaskSpace implementation merged in [PR #5](https://github.com/NitinBharti007/taskspace/pull/5) with passing CI. Combined assessment Section C passed (10/10, 28 December 2026); advanced backend versioning exercises remain pending.
 
 ## What you will learn
 

@@ -4,7 +4,7 @@
 
 > **Start here:** A data model describes what information your application understands and how different pieces relate. Start with the examples below, then read the deeper reference and TaskSpace source walkthrough later in this chapter.
 >
-> **Learning status:** TaskSpace implementation merged in [PR #5](https://github.com/NitinBharti007/taskspace/pull/5) with passing CI. Independent assessment and advanced backend versioning exercises remain pending.
+> **Learning status:** TaskSpace implementation merged in [PR #5](https://github.com/NitinBharti007/taskspace/pull/5) with passing CI. Combined assessment Section C passed (10/10, 28 December 2026); advanced backend versioning exercises remain pending.
 
 ## What you will learn
 
@@ -790,7 +790,7 @@ Try these without opening the code first:
 9. Describe the complexity of building a normalized collection from 50,000 tasks.
 10. Explain what would still be needed to support multiple users safely.
 
-**Assessment status:** Pending. Merging code and passing CI demonstrate implementation progress, not that every topic has been independently mastered.
+**Assessment status:** Combined assessment Section C passed (10/10, 28 December 2026). Merging code and passing CI demonstrate implementation progress; advanced backend-version and contract-evolution exercises are still pending.
 
 ### 10.11 Quick revision sheet
 

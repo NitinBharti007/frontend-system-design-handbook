@@ -1,6 +1,6 @@
 # 03 — State Management and Data Flow
 
-**Pillar 3 · Beginner-friendly, simple English study guide**
+**Pillar 3 · Study notes**
 
 > **Start here:** State means information that can change while someone uses an app. This chapter teaches where state belongs, how updates travel, and how to keep the UI correct. No prior state-management library experience is required.
 >

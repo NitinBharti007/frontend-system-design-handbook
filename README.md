@@ -27,4 +27,3 @@ Start with the first pillar and move through the chapters in order. Study the ex
 
 **Important:** The chapters are being expanded progressively. Some later chapters currently provide introductory coverage and will be developed into full-length reference material.
 
-[View pillar progress](PROGRESS.md).

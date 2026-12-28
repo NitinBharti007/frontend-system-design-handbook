@@ -2,7 +2,7 @@
 
 > **Scope:** Frontend architecture fundamentals, styles, feature boundaries, dependencies, SOLID, presentation patterns, adapters, repositories, and architectural trade-offs.  
 > **Running example:** TaskSpace — a collaborative workspace, project, task, and Kanban-board application.  
-> **Status:** Eight theory topics documented. Guided architecture exercise and independent assessment remain pending.
+> **Status:** Eight theory topics documented; combined Pillars 2–4 assessment Section A passed (10/10, 28 December 2026). Standalone guided architecture exercise remains pending.
 
 > **Beginner study path:** Read the guided lessons below first, then use the deeper reference sections afterward. Every lesson answers **what it is, why it exists, how it works, when to use it, and what can go wrong**.
 >
@@ -667,4 +667,4 @@ Before accepting an architecture, verify: responsibility ownership, source of tr
 
 A maintainable frontend architecture is a collection of explicit decisions about **ownership, dependency direction, state authority, runtime boundaries, and failure behavior**. For TaskSpace, a feature-based Next.js modular monolith provides a strong default. SOLID helps keep modules changeable, MVC/MVP/MVVM offer alternative presentation separations, and repository/adapter layers protect application behavior from external contracts when that complexity is justified.
 
-**Study coverage:** eight theory topics complete. **Learning milestone:** Pillar 2 remains in progress until guided TaskSpace architecture practice and the independent assessment are completed.
+**Study coverage:** eight theory topics complete. **Learning milestone:** Combined assessment Section A passed (10/10). Standalone guided TaskSpace architecture exercise and advanced practice remain pending.

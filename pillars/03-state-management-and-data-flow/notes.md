@@ -4,7 +4,7 @@
 
 > **Start here:** State means information that can change while someone uses an app. This chapter teaches where state belongs, how updates travel, and how to keep the UI correct. No prior state-management library experience is required.
 >
-> **Learning status:** TaskSpace implementation merged in [PR #4](https://github.com/NitinBharti007/taskspace/pull/4), CI passed. Independent assessment and advanced concurrency exercises remain pending.
+> **Learning status:** TaskSpace implementation merged in [PR #4](https://github.com/NitinBharti007/taskspace/pull/4), CI passed. Combined assessment Section B passed (10/10, 28 December 2026); advanced concurrency exercises remain pending.
 
 ## What you will learn
 
@@ -308,7 +308,7 @@ The remaining changed Pillar 3 files include the homepage, project list/form pag
 9. Why does URL state improve refresh and sharing?
 10. What must the backend still validate even when the UI appears correct?
 
-**Revision sheet:** local = component; shared client = Zustand; server = Query cache; navigable = URL; calculated = derived. Mutations need clear success/error/unknown handling. **Implementation completed; independent assessment still pending.**
+**Revision sheet:** local = component; shared client = Zustand; server = Query cache; navigable = URL; calculated = derived. Mutations need clear success/error/unknown handling. **TaskSpace implementation merged; combined assessment Section B passed (10/10). Advanced concurrency practice remains pending.**
 
 ---
 

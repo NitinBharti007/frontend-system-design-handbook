@@ -1,6 +1,389 @@
 # 04 — Data Modeling and Contracts
 
-**Status: Theory reference plus TaskSpace implementation completed (PR #5 merged, CI passed). Independent Pillar 4 assessment and remaining advanced exercises are pending.** [Progress](../../PROGRESS.md)
+**Pillar 4 · Beginner-friendly, simple English study guide**
+
+> **Start here:** A data model describes what information your application understands and how different pieces relate. Start with the examples below, then read the deeper reference and TaskSpace source walkthrough later in this chapter.
+>
+> **Learning status:** TaskSpace implementation merged in [PR #5](https://github.com/NitinBharti007/taskspace/pull/5) with passing CI. Independent assessment and advanced backend versioning exercises remain pending.
+
+## What you will learn
+
+1. Identify entities, IDs, attributes, relationships and business rules.
+2. Understand one-to-one, one-to-many and many-to-many relationships.
+3. Recognize value objects and immutable historical snapshots.
+4. Normalize collections by ID and select UI data efficiently.
+5. Separate DTO, domain model and ViewModel.
+6. Use TypeScript safely with unknown, optional, nullable and utility types.
+7. Validate network data with Zod at runtime.
+8. Understand immutability, structural sharing and update costs.
+9. Evolve backend contracts without breaking old clients.
+10. Handle pagination overlaps, stale data and version conflicts.
+
+## 1. What is a data model?
+
+Imagine a school register. Every student has a roll number, name and class. The roll number identifies the student even if their name changes. In software, that is an **entity** with a stable **identity**.
+
+TaskSpace has two real core entities today:
+
+```ts
+type Project = {
+  id: string;
+  name: string;
+  description: string;
+  status: "active" | "completed";
+  createdAt: string;
+};
+
+type Task = {
+  id: string;
+  projectId: string;
+  title: string;
+  status: "todo" | "in_progress" | "done";
+  createdAt: string;
+};
+```
+
+- **Entity:** A thing with identity, e.g. task `task-101`.
+- **Attribute:** A property, e.g. `title`.
+- **Primary key:** A unique identifier, e.g. `id`.
+- **Foreign key/reference:** A link to another entity, e.g. `projectId`.
+- **Invariant:** A rule that must always hold, e.g. a task belongs to an existing project.
+
+**Why not identify tasks by title?** Two tasks can both be named “Fix login”. Titles can change; IDs should remain stable.
+
+## 2. Relationships: one-to-one, one-to-many, many-to-many
+
+| Relationship | Meaning | Example |
+| --- | --- | --- |
+| One-to-one | One record links to at most one other | User and optional profile |
+| One-to-many | One parent has many children | Project has many tasks |
+| Many-to-many | Both sides can have many links | Users belong to multiple projects |
+
+A many-to-many relationship is often represented by a **join entity**:
+
+```ts
+type ProjectMember = {
+  projectId: string;
+  userId: string;
+  role: "owner" | "editor" | "viewer";
+};
+```
+
+Why a separate `ProjectMember`? It can hold role and membership dates. Duplicating a full User object inside every Project creates multiple copies that can disagree.
+
+```mermaid
+erDiagram
+  USER ||--o{ PROJECT_MEMBER : joins
+  PROJECT ||--o{ PROJECT_MEMBER : has
+  PROJECT ||--o{ TASK : contains
+  USER o|--o{ TASK : assigned_to
+```
+
+**Important:** This multi-user relationship diagram is a **proposed future TaskSpace model**. The current app has not implemented user memberships or assignment authorization.
+
+**Practice:** If one project has 10 tasks, how many Project records do you need? **One**, with 10 Task records referencing its ID.
+
+## 3. Business rules and value objects
+
+A **business rule** is not merely a TypeScript annotation. For example, `quantity: number` permits -5 and 2.5 at compile time. A real cart may require a whole number from 1 through 5.
+
+```ts
+function validQuantity(quantity: number) {
+  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 5;
+}
+```
+
+A **value object** represents a meaningful value rather than a separate identity. Money is a classic example:
+
+```ts
+type Money = { amountInPaise: number; currency: "INR" };
+const price: Money = { amountInPaise: 2599, currency: "INR" };
+```
+
+Here, 2,599 paise = ₹25.99. Store money in the smallest currency unit where appropriate to avoid common floating-point mistakes. Never silently change the unit from paise to rupees: that changes meaning even if the TypeScript type remains `number`.
+
+**Historical snapshot:** An order should preserve the product name and price paid at checkout, even if the product is renamed or repriced later. Live references and historical transaction snapshots solve different problems.
+
+## 4. Why normalization matters
+
+Imagine the same task appears in a project page, a search result and a board. If each place stores its own editable copy, one might say Done while another still says To do.
+
+**Normalization** keeps entities by ID and ordering separately.
+
+Before:
+
+```ts
+const tasks = [
+  { id: "t1", title: "Design" },
+  { id: "t2", title: "Test" },
+  { id: "t1", title: "Design updated" },
+];
+```
+
+After:
+
+```ts
+const collection = {
+  ids: ["t1", "t2"],
+  entities: {
+    t1: { id: "t1", title: "Design updated" },
+    t2: { id: "t2", title: "Test" },
+  },
+};
+```
+
+This gives one entity per ID. **But:** last incoming is not automatically newest. If the second `t1` is an old network response, it may overwrite newer information unless the server provides versions.
+
+### Complexity, step by step
+
+For `n = 50,000` input tasks and `u = 48,000` unique IDs:
+
+- A linear array search by ID is O(n) in the worst case.
+- Building a normalized collection is typically O(n) time.
+- The map and ID list need O(u) additional space.
+- Map-style ID lookup is typically O(1) on average.
+- Rendering or selecting all tasks still takes O(u).
+
+**Do not confuse fast lookup with fast rendering.** A browser should not render 48,000 task cards at once. Virtualization and pagination belong to later performance lessons.
+
+## 5. Selectors and structural sharing
+
+A **selector** is a function that reads existing data and returns what a component needs.
+
+```ts
+const selectDoneTasks = (tasks: Task[]) =>
+  tasks.filter(task => task.status === "done");
+```
+
+A selector should not secretly change the source collection.
+
+**Structural sharing** means unchanged objects keep their original references when one item changes:
+
+```ts
+const nextTasks = tasks.map(task =>
+  task.id === "t1" ? { ...task, status: "done" as const } : task,
+);
+```
+
+This is usually better than deep-cloning the entire collection. It helps reference-based memoization and avoids unnecessary object creation. However, copying a large record map or array still has a cost; immutability does not make all operations constant-time.
+
+## 6. DTO vs Domain Model vs ViewModel
+
+Think of ordering food:
+
+- The **DTO** is the message delivered from the restaurant's ordering system.
+- The **domain model** is the meaning the kitchen uses to prepare the order.
+- The **ViewModel** is the friendly receipt text the customer sees.
+
+For TaskSpace:
+
+```ts
+// Example transport shape from a hypothetical future API
+type TaskDto = {
+  task_id: string;
+  task_title: string;
+  task_status: "todo" | "in_progress" | "done";
+};
+
+type TaskDomain = {
+  id: string;
+  title: string;
+  status: "todo" | "in_progress" | "done";
+};
+
+function mapTask(dto: TaskDto): TaskDomain {
+  return {
+    id: dto.task_id,
+    title: dto.task_title,
+    status: dto.task_status,
+  };
+}
+```
+
+The real TaskSpace DTO currently uses the **same field names** as the domain Task. We still keep a mapper boundary, so a future API rename does not force changes throughout the UI.
+
+A ViewModel adds presentation-specific fields:
+
+```ts
+const viewModel = {
+  id: "t1",
+  title: "Build dashboard",
+  status: "in_progress",
+  statusLabel: "In progress",
+  isCompleted: false,
+};
+```
+
+**Common mistake:** Treating the backend response as the perfect UI shape. The backend and UI have different reasons to change.
+
+## 7. TypeScript is not runtime validation
+
+TypeScript checks your source code before it runs. JSON received from a network is not automatically safe.
+
+```ts
+const raw: unknown = await response.json();
+// This is unsafe without validation:
+// const task = raw as Task;
+```
+
+Use Zod to inspect real values:
+
+```ts
+import { z } from "zod";
+
+const taskDtoSchema = z.object({
+  id: z.string().min(1),
+  projectId: z.string().min(1),
+  title: z.string(),
+  status: z.enum(["todo", "in_progress", "done"]),
+  createdAt: z.string().datetime(),
+});
+
+const task = taskDtoSchema.parse(raw);
+```
+
+**What if validation fails?** Zod throws. The query should enter an error state and show a retry/error message, rather than render an impossible status.
+
+### unknown versus any
+
+- `any` disables many safety checks.
+- `unknown` forces you to narrow or validate before use.
+
+### Optional versus nullable
+
+```ts
+type Example = {
+  description?: string;       // may be absent
+  assigneeId: string | null;  // present, but may explicitly be null
+};
+```
+
+### Useful TypeScript utilities
+
+- `Pick<Task, "id" | "title">`: choose specific fields.
+- `Omit<Task, "id">`: remove fields.
+- `Partial<Task>`: make fields optional; does not validate a patch.
+- `Record<string, Task>`: map IDs to tasks; lookup can still be missing at runtime.
+
+**Nullish coalescing:** `value ?? defaultValue` preserves valid zero and false values. `value || defaultValue` replaces them.
+
+## 8. API contract evolution without breaking users
+
+Suppose the backend wants to rename `task_title` to `title`. Removing the old field immediately breaks older clients.
+
+Use **expand → migrate → contract**:
+
+1. **Expand:** Backend returns both fields for a compatibility period.
+2. **Migrate:** Frontend adapter supports the new field and old fallback.
+3. **Test:** Verify old-only, new-only, both and invalid payloads.
+4. **Monitor:** Check which clients still use the old field.
+5. **Contract:** Remove the old field only after supported clients have migrated.
+
+```ts
+type OldDto = { task_title: string };
+type NewDto = { title: string };
+
+function getTitle(dto: OldDto | NewDto): string {
+  return "title" in dto ? dto.title : dto.task_title;
+}
+```
+
+This is a simplified teaching example; production validation should also handle conflicting fields and empty strings.
+
+| Backend change | Usually compatible? | Reason |
+| --- | --- | --- |
+| Add optional response field | Often yes | Old clients can ignore it |
+| Rename required field | No | Old clients cannot find it |
+| Change price number to string | No | Type changes |
+| Change paise to rupees, still number | No | Meaning changes |
+
+## 9. Pagination, duplicates and stale responses
+
+**Offset pagination:** “Skip 20, return next 10.” Simple page navigation, but insertions can shift results and cause duplicates or skipped records.
+
+**Cursor pagination:** “Continue after this stable ordered position.” Better for changing lists, but cursors alone do not guarantee a consistent snapshot.
+
+```ts
+type OffsetPage<T> = { items: T[]; offset: number; limit: number; total: number };
+type CursorPage<T> = { items: T[]; nextCursor: string | null };
+```
+
+**Example:** Page 1 returns `[A, B, C]`. A new record is inserted at the beginning. Page 2 using offset 3 may return `[C, D, E]`. The UI must deduplicate `C`, but also consider whether some item was skipped.
+
+### Version-aware merging
+
+Suppose task `t1` arrives with version 8, then an older response with version 6 arrives. Keep version 8. Never use browser wall-clock arrival time as a substitute for authoritative versions.
+
+TaskSpace implements a **version-aware merge helper** and tests it, but the live backend **does not yet issue versions**. The helper therefore demonstrates the concept rather than enforcing production concurrency safety.
+
+## 10. Real TaskSpace files and how they connect
+
+```mermaid
+flowchart TD
+  JSON[API JSON: unknown] --> Schema[task.dto.ts: Zod schema]
+  Schema --> Mapper[task.mapper.ts: Domain Task]
+  Mapper --> Collection[task.collection.ts: dedupe]
+  Collection --> Cache[use-project-tasks.ts: TanStack Query]
+  Cache --> View[task.viewmodel.ts]
+  View --> UI[TaskBoard.tsx]
+```
+
+| File | Why we created/updated it |
+| --- | --- |
+| `models/task.dto.ts` | Define and validate incoming task payloads |
+| `models/task.mapper.ts` | Separate transport data from domain data |
+| `models/task.viewmodel.ts` | Produce display-friendly labels and flags |
+| `models/task.collection.ts` | Normalize, select, deduplicate and merge versioned data |
+| `models/task.models.test.ts` | Test contracts and merge rules |
+| `api/task-api.ts` | Validate successful network responses before returning Task values |
+| `hooks/use-project-tasks.ts` | Deduplicate fetched tasks while preserving the existing query cache |
+| `components/TaskBoard.tsx` | Render ViewModel labels without changing backend data |
+
+The current task API and repository still store the original Task shape. No database migration was needed.
+
+## 11. Common mistakes and their fixes
+
+1. **Use title as identity.** Use a stable ID.
+2. **Duplicate entire User objects in every Project.** Use references and membership entities where appropriate.
+3. **Trust `as Task` on JSON.** Parse `unknown` with Zod.
+4. **Put UI labels in backend entities.** Derive them in a ViewModel.
+5. **Normalize everything.** Normalize where shared identity and merging justify it.
+6. **Assume duplicate removal prevents stale data.** Add server versions or reconciliation.
+7. **Deep-clone every object on every update.** Preserve unchanged references.
+8. **Rename a required API field in one deployment.** Use expand–migrate–contract.
+9. **Treat an order's historical price as live catalog price.** Preserve a transaction snapshot.
+10. **Assume a frontend type enforces business permissions.** Validate and authorize on the server.
+
+## 12. Worked exercise and interview practice
+
+**Scenario:** A project has 100 tasks. An API returns 105 rows because five task IDs repeat.
+
+- Normalize by ID: **100 unique tasks**.
+- Display order: Preserve first-seen IDs in the collection's ID list.
+- Duplicate values: Current unversioned helper keeps the last incoming task object.
+- Stale risk: Without server versions, last incoming might be older.
+- UI: Convert domain tasks to ViewModels for readable labels.
+
+**Questions:**
+
+1. Why is a task ID more reliable than its title?
+2. Draw Project → Task and User ↔ ProjectMember ↔ Project relationships.
+3. Explain a value object using Money.
+4. What is normalization? When is an array better?
+5. What is the difference between a DTO, domain model and ViewModel?
+6. Why can't TypeScript alone validate a network response?
+7. Explain `any`, `unknown`, optional and nullable.
+8. How does structural sharing help React?
+9. Explain expand–migrate–contract with a field rename.
+10. What can go wrong with offset pagination during insertions?
+11. How do server versions prevent stale overwrites?
+12. Which Pillar 4 features are actually merged into TaskSpace, and which are future plans?
+
+**Revision sheet:** Entity = identity; foreign key = relationship; invariant = always-true rule; DTO = transport; domain = business meaning; ViewModel = UI-ready data; Zod = runtime validation; normalization = unique entities by ID; version = server-defined freshness; adapter = change-isolation boundary.
+
+---
+
+## Deeper reference notes and source walkthrough
 
 ## 1. Entities, value objects, relationships and invariants
 

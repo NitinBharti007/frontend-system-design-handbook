@@ -1,6 +1,6 @@
 # 04 — Data Modeling and Contracts
 
-**Pillar 4 · Beginner-friendly, simple English study guide**
+**Pillar 4 · Study notes**
 
 > **Start here:** A data model describes what information your application understands and how different pieces relate. Start with the examples below, then read the deeper reference and TaskSpace source walkthrough later in this chapter.
 >

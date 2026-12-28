@@ -4,6 +4,213 @@
 > **Running example:** TaskSpace — a collaborative workspace, project, task, and Kanban-board application.  
 > **Status:** Eight theory topics documented. Guided architecture exercise and independent assessment remain pending.
 
+> **Beginner study path:** Read the guided lessons below first, then use the deeper reference sections afterward. Every lesson answers **what it is, why it exists, how it works, when to use it, and what can go wrong**.
+>
+> **Implementation evidence:** [TaskSpace repository](https://github.com/NitinBharti007/taskspace). Pillar 2 concepts shaped its modular monolith. Independent architecture assessment remains pending.
+
+## Beginner-first lessons: build TaskSpace's architecture from zero
+
+### Lesson A1 — What is architecture, really?
+
+Imagine building a small house. Before choosing paint, you decide where the kitchen, bedroom, bathroom, doors and pipes go. Software architecture is the same kind of planning: **which part owns which job, and how parts communicate**.
+
+For TaskSpace, a user opens a project and adds a task. The browser must show a form, validate input, ask the server to create the task, save it and show the result. If we place all that work inside one 500-line React component, even a small change becomes risky.
+
+Separate the jobs:
+
+1. **Page** chooses which features appear at a URL.
+2. **Component** renders UI and collects user actions.
+3. **API client** sends HTTP requests from the browser.
+4. **API route** receives and validates requests on the server.
+5. **Service** applies business rules.
+6. **Repository** reads and writes persistent data.
+
+```mermaid
+flowchart LR
+  User[User] --> UI[React form]
+  UI --> Client[API client]
+  Client --> Route[Next.js API route]
+  Route --> Service[Task service]
+  Service --> Repo[Repository]
+  Repo --> Store[(Storage)]
+```
+
+**What happens on failure?** If storage fails, the server returns an error; the UI should display a failure, not pretend the task was saved.
+
+**Practice:** Point to each box and explain its responsibility in one sentence.
+
+### Lesson A2 — High cohesion and low coupling
+
+**Cohesion** asks whether code inside a module belongs together. A Tasks module containing task creation, status updates and task validation has high cohesion. Mixing payment, profile and task code into one Tasks module has low cohesion.
+
+**Coupling** asks how much one module knows about another. A Projects page that imports a Tasks public component is less coupled than a Projects page that directly edits the private Tasks JSON file.
+
+**Real-life example:** A restaurant kitchen cooks food; the cashier takes payments. They coordinate through an order, not by taking over each other's jobs.
+
+**Good rule:** Keep related changes together, and communicate through small, explicit contracts. Don't create dozens of tiny files merely to maximize separation.
+
+### Lesson A3 — Monolith, modular monolith, micro frontends
+
+| Option | Easy explanation | Good fit | Main cost |
+| --- | --- | --- | --- |
+| Monolith | One deployed application; boundaries may be informal | Small prototype | Can become tangled |
+| Modular monolith | One deployment, but clear business modules | TaskSpace now | Modules still release together |
+| Micro frontends | Independently delivered frontend applications | Large teams needing independent releases | Integration, shared state, routing and performance complexity |
+
+**TaskSpace choice:** Next.js modular monolith. One team can develop Projects and Tasks in one repository and one deployment. A micro frontend would add complexity without solving a demonstrated problem.
+
+**Interview question:** “We now have 100,000 tasks. Must we switch to micro frontends?” **No.** Data volume alone does not determine frontend deployment boundaries. Team ownership and independent release needs matter more.
+
+### Lesson A4 — Feature folders and public contracts
+
+```text
+src/
+  app/
+    page.tsx
+    projects/page.tsx
+    api/projects/[projectId]/tasks/route.ts
+  features/
+    projects/
+      components/
+      server.ts
+    tasks/
+      components/
+      api/
+      hooks/
+      services/
+      repositories/
+      types/
+      index.ts
+```
+
+**Why this structure?** When a task feature changes, developers know where to look. `app/` owns routes and composition; `features/tasks/` owns task behavior.
+
+A **public contract** is the supported way another part of the app interacts with a module. A public `index.ts` may export `TaskBoard`; it should not expose every private helper. A barrel file alone does not enforce boundaries: lint rules and code review are needed.
+
+**Avoid circular dependencies:** If Tasks imports Projects, and Projects imports Tasks, it becomes harder to understand startup order and isolate tests. Prefer a higher-level composition module or a small shared interface.
+
+### Lesson A5 — Server Components versus Client Components
+
+Next.js App Router lets some components run on the server. Use a **Server Component** for server-side data access and initial page composition. Use a **Client Component** for browser interactions such as `useState`, click handlers, browser navigation and TanStack Query hooks.
+
+```tsx
+// app/projects/[projectId]/page.tsx — server-side page composition
+import { TaskBoard } from "@/features/tasks";
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ projectId: string }>;
+}) {
+  const { projectId } = await params;
+  return <TaskBoard projectId={projectId} />;
+}
+```
+
+```tsx
+// features/tasks/components/TaskBoard.tsx — interactive browser UI
+"use client";
+
+import { useState } from "react";
+export function ExampleSearch() {
+  const [search, setSearch] = useState("");
+  return <input value={search} onChange={e => setSearch(e.target.value)} />;
+}
+```
+
+These are **teaching snippets**, not full replacements for the repository files.
+
+**Security rule:** “Rendered on the server” does not automatically mean “authorized.” Server operations must check who is allowed to access a project. Never import server-only storage or secrets into a Client Component.
+
+### Lesson A6 — API route, service and repository
+
+The same task can have three different responsibilities:
+
+- **Route:** Parse request JSON, return HTTP 201/400/404 and shape responses.
+- **Service:** Reject blank titles and reject a task for a nonexistent project.
+- **Repository:** Persist a valid task and retrieve tasks by ID/project.
+
+```ts
+interface TaskRepository {
+  getByProjectId(projectId: string): Promise<Task[]>;
+  getById(id: string): Promise<Task | null>;
+  create(task: Task): Promise<Task>;
+  updateStatus(id: string, status: TaskStatus): Promise<Task | null>;
+}
+```
+
+The repository interface is a **contract**. A local JSON repository and an in-memory repository can both implement it. The service can depend on the interface rather than on a specific storage mechanism. This is **dependency inversion** in practice.
+
+**Trade-off:** For a tiny feature, a service layer may feel like extra code. It becomes useful when business rules need independent tests or storage may change.
+
+### Lesson A7 — SOLID in simple words
+
+| Principle | Meaning | TaskSpace example |
+| --- | --- | --- |
+| S: Single Responsibility | One main reason to change | Task service owns task rules, not CSS |
+| O: Open/Closed | Add behavior with minimal edits to existing stable code | Add a repository implementation behind an interface |
+| L: Liskov Substitution | Implementations must honor the same behavior | In-memory and local repositories return the same task shapes |
+| I: Interface Segregation | Consumers depend only on methods they need | A read-only task list need not depend on admin mutation methods |
+| D: Dependency Inversion | High-level rules depend on abstractions | Service accepts TaskRepository instead of opening a JSON file |
+
+**Common misunderstanding:** SOLID does not mean every function needs a class or interface. Use the principles to reduce actual change cost.
+
+### Lesson A8 — MVC, MVP and MVVM without confusion
+
+- **MVC:** Model holds data/rules; View renders; Controller handles inputs and coordination.
+- **MVP:** Presenter prepares UI state and actions for a relatively passive View.
+- **MVVM:** ViewModel exposes UI-ready state and behavior for the View.
+
+Modern React apps can borrow ideas from these patterns without implementing a textbook framework. In TaskSpace, the Task ViewModel introduced in Pillar 4 is a small presentation mapper, not proof that the entire application follows MVVM.
+
+**Example:** `status: "in_progress"` is domain data; `statusLabel: "In progress"` is presentation data.
+
+### Lesson A9 — Testing architecture and failure paths
+
+Architecture is useful when pieces can be tested independently.
+
+| Test | What it proves |
+| --- | --- |
+| Service unit test | Empty title is rejected before saving |
+| Repository test | Task is stored and returned correctly |
+| API test | Invalid request returns an appropriate HTTP error |
+| UI test | Loading, empty and error states are visible |
+| End-to-end test | A user creates a task and sees it after reload |
+
+**Important:** A mocked repository makes service tests fast, but does not prove local JSON storage works. Both types of tests matter. The test mock must implement every required interface method; Pillar 3 CI caught a missing `updateStatus` mock.
+
+### Lesson A10 — Make an architecture decision with trade-offs
+
+A short **Architecture Decision Record (ADR)** records context, options, decision and consequences.
+
+```text
+Decision: Use a modular monolith for TaskSpace.
+Context: Small team, one app, shared task/project workflows.
+Options: Basic monolith, modular monolith, micro frontends.
+Reason: Clear ownership with simple build and deployment.
+Consequences: Shared release cycle; boundaries need code review.
+Revisit when: Independent teams require independent deployment.
+```
+
+**Performance:** More abstraction layers do not automatically make the app faster. **Reliability:** A repository interface does not make local JSON safe for concurrent production writes. **Security:** Frontend boundaries are not authorization checks.
+
+### Lesson A11 — Revision and interview practice
+
+1. Draw the create-task request path from button click to persistence.
+2. Explain cohesion versus coupling with a bad and good folder design.
+3. Why choose a modular monolith for TaskSpace?
+4. Which code belongs in a Server Component, Client Component, API route, service and repository?
+5. Give a concrete example of each SOLID principle.
+6. Compare MVC, MVP and MVVM without claiming React requires one.
+7. How do you test a service without using a real database?
+8. What changes if TaskSpace replaces local JSON with PostgreSQL?
+9. What is a circular dependency, and how would you remove one?
+10. Name three things a frontend architecture cannot guarantee without backend enforcement.
+
+**Quick revision:** Architecture = ownership + boundaries + contracts + dependency direction + failure handling. Start simple, measure the problem, and add complexity only when it earns its cost.
+
+---
+
 ## 1. Architecture fundamentals: boundaries, cohesion, and coupling
 
 Frontend architecture defines where responsibilities live, how modules collaborate, how data moves, and which parts can change independently. A directory tree is not an architecture by itself: dependency direction, ownership, and contracts determine whether the boundaries are real.

@@ -1,6 +1,6 @@
 # 04 — Data Modeling and Contracts
 
-**Status: Not started (fresh-start track).** Existing explanations are reference notes, not completed learning or practical evidence. [Progress](../../PROGRESS.md)
+**Status: Theory reference plus TaskSpace implementation completed (PR #5 merged, CI passed). Independent Pillar 4 assessment and remaining advanced exercises are pending.** [Progress](../../PROGRESS.md)
 
 ## 1. Entities, value objects, relationships and invariants
 
@@ -219,3 +219,207 @@ Use explicit versions/ETags for concurrency: reject conflicting writes or reconc
 - [ ] Design a safe rename migration and test old/new payloads.
 
 [Next: API and Networking Engineering](../05-api-and-networking/notes.md)
+
+---
+
+## 10. TaskSpace implementation walkthrough — Pillar 4
+
+This section connects the theory above to the **actual TaskSpace implementation** merged in [TaskSpace PR #5](https://github.com/NitinBharti007/taskspace/pull/5). The existing application uses Next.js App Router, TypeScript, TanStack Query, Zod, and a local JSON repository. We intentionally kept the persisted Project and Task shapes unchanged. This is a practical exercise, not a production multi-tenant system.
+
+### 10.1 What was wrong with trusting API JSON?
+
+A TypeScript return type describes what the compiler expects. It does **not** inspect bytes arriving over the network. Suppose the server accidentally returns:
+
+```json
+{ "id": "t1", "projectId": "p1", "title": "Review", "status": "finished", "createdAt": "yesterday" }
+```
+
+The task's status and timestamp do not match our contract. If the frontend merely casts `response.json()` to `Task`, the invalid values enter the UI silently. A Zod schema catches this before the data enters the query cache.
+
+**Real-life analogy:** A delivery label says a package contains a laptop, but the label does not guarantee what is inside. Runtime validation is opening the package and checking it.
+
+### 10.2 The implemented data flow
+
+```mermaid
+flowchart TD
+  HTTP[HTTP response: unknown] --> Validate[Zod taskDtoSchema]
+  Validate -->|valid| Mapper[toTaskDomain / toTaskDomains]
+  Validate -->|invalid| Error[Query error state]
+  Mapper --> Dedupe[mergeTaskPages: unique IDs]
+  Dedupe --> Query[TanStack Query cache: Task array]
+  Query --> VM[toTaskViewModel]
+  VM --> Board[TaskBoard UI]
+```
+
+We did **not** replace TanStack Query with a second global normalized store. Query continues to own server data. Normalization is currently a pure transformation at the query boundary.
+
+### 10.3 File-by-file guide
+
+| File in TaskSpace | Why it exists | Main responsibility |
+| --- | --- | --- |
+| `src/features/tasks/models/task.dto.ts` | Define the external contract | Zod validates id, projectId, title, status and ISO timestamp |
+| `src/features/tasks/models/task.mapper.ts` | Isolate API shape from business shape | Parse unknown data, return domain `Task`, map domain to DTO |
+| `src/features/tasks/models/task.viewmodel.ts` | Keep display formatting outside domain | Convert status into a label and expose isCompleted |
+| `src/features/tasks/models/task.collection.ts` | Manage identity and duplicate records | Normalize by ID, select ordered tasks, merge overlapping pages, compare versions |
+| `src/features/tasks/models/task.models.test.ts` | Prove the contracts work | Test invalid payloads, mapping, ViewModels, duplicate IDs and older versions |
+| `src/features/tasks/api/task-api.ts` | Guard the network boundary | Check HTTP errors, then validate successful JSON before returning Task values |
+| `src/features/tasks/hooks/use-project-tasks.ts` | Keep server state in one owner | Fetch validated data, dedupe it and preserve optimistic mutation behavior |
+| `src/features/tasks/components/TaskBoard.tsx` | Present tasks to users | Consume ViewModel labels while keeping task interactions intact |
+
+**Why so many files?** Each file has a different reason to change. If the backend changes a field, update the DTO and mapper. If design copy changes, update the ViewModel. If list merging changes, update the collection helper. If UI layout changes, update TaskBoard. Separating responsibilities is useful when changes occur independently; it is not a rule to split every tiny function into a file.
+
+### 10.4 DTO, domain and ViewModel — one example
+
+The current API DTO and domain Task have the same property names. That is intentional: **the boundary is present before the external contract diverges**.
+
+```ts
+// Simplified TaskSpace domain type
+type TaskStatus = "todo" | "in_progress" | "done";
+type Task = {
+  id: string;
+  projectId: string;
+  title: string;
+  status: TaskStatus;
+  createdAt: string;
+};
+
+// The DTO is parsed from unknown network data.
+const taskDtoSchema = z.object({
+  id: z.string().min(1),
+  projectId: z.string().min(1),
+  title: z.string(),
+  status: z.enum(["todo", "in_progress", "done"]),
+  createdAt: z.string().datetime(),
+});
+
+function toTaskDomain(raw: unknown): Task {
+  const dto = taskDtoSchema.parse(raw);
+  return { ...dto };
+}
+```
+
+In the real mapper, the properties are explicitly copied. This matters when the API evolves; we can rename or convert fields without leaking transport details.
+
+The ViewModel is a separate presentation step:
+
+```ts
+function toTaskViewModel(task: Task) {
+  const labels = {
+    todo: "To do",
+    in_progress: "In progress",
+    done: "Done",
+  } as const;
+  return {
+    id: task.id,
+    title: task.title,
+    status: task.status,
+    statusLabel: labels[task.status],
+    isCompleted: task.status === "done",
+  };
+}
+```
+
+A domain object should not need to know whether a UI says “Done”, “Completed”, or a translated phrase.
+
+### 10.5 Normalization and deduplication
+
+Suppose an offset-paginated API returns page A with tasks `[t1, t2]` and page B with `[t2, t3]`. Concatenating them gives four visible rows even though there are only three unique tasks.
+
+TaskSpace's `normalizeTasks()` produces:
+
+```ts
+{
+  ids: ["t1", "t2", "t3"],
+  entities: {
+    t1: { /* task t1 */ },
+    t2: { /* last incoming t2 */ },
+    t3: { /* task t3 */ }
+  }
+}
+```
+
+The implementation uses a null-prototype record to avoid inherited property-name collisions. `selectTasks()` turns that collection back into an ordered array. `mergeTaskPages(existing, incoming)` combines and deduplicates records.
+
+**Important limitation:** With no authoritative version number, **last incoming** does not necessarily mean **newest**. A delayed stale response can still replace a fresher value. Deduplication solves duplicate identity, not concurrency correctness.
+
+For `n` incoming records, normalization takes approximately **O(n) time**, and the entity map uses **O(u) space** for `u` unique task IDs. The selector is O(u). This is not proof that every immutable update to a large record is O(1).
+
+### 10.6 Version-aware merge: when the server is authoritative
+
+The additional `mergeVersionedTasks()` helper compares explicit numeric versions:
+
+```ts
+const current = { task: { ...task, title: "Latest" }, version: 5 };
+const stale = { task: { ...task, title: "Old" }, version: 3 };
+
+// Current version 5 is retained when version 3 arrives later.
+mergeVersionedTasks([current], [stale]);
+```
+
+It chooses the higher version for each task ID. Equal versions keep the first encountered record in this implementation. In a real API, the backend must define version semantics, reject conflicting writes when appropriate, and provide authoritative versions. **TaskSpace's current task API does not return a version field**, so this helper is not yet wired into its live mutation flow.
+
+### 10.7 Validation errors, loading and caching
+
+`task-api.ts` checks `response.ok` before parsing a successful payload. A bad HTTP response becomes a request error. A successful HTTP response with an invalid task shape becomes a Zod validation error. Both reach TanStack Query's error handling, rather than silently entering the UI.
+
+The existing optimistic status update remains: update the cached task immediately, roll back on a confirmed error, and invalidate to reconcile. An invalid response from a mutation will also be treated as an error; handling uncertain network outcomes robustly requires further design.
+
+### 10.8 What is implemented and what is not
+
+| Capability | Status |
+| --- | --- |
+| Task response runtime validation | Implemented |
+| DTO-to-domain mapping | Implemented |
+| Task ViewModel | Implemented |
+| ID-based normalization and deduplication helper | Implemented |
+| Normalization at task-query boundary | Implemented; cache still stores an array |
+| Version-aware merge helper and tests | Implemented as a standalone utility |
+| Server-issued versions / optimistic concurrency control | Not implemented |
+| User, workspace membership and assignee entities | Conceptual only |
+| Cursor pagination and snapshot consistency | Not implemented |
+| Backward-compatible API field rename migration | Theory only |
+| Production authentication, authorization and database | Not implemented |
+
+This distinction matters in system-design interviews: explain the architecture that exists, and identify the future design as a proposal.
+
+### 10.9 Common mistakes and their corrections
+
+1. **Mistake:** `const task: Task = await response.json()` is safe. **Correction:** Parse `unknown` with a runtime schema first.
+2. **Mistake:** Put raw API fields into every component. **Correction:** Use DTO adapters and domain models.
+3. **Mistake:** Duplicate the same task across many independent stores. **Correction:** Keep server state in the query cache; normalize only where useful.
+4. **Mistake:** Last response wins means latest data wins. **Correction:** Use authoritative versions, ETags or reconciliation.
+5. **Mistake:** Normalize every tiny list. **Correction:** Use an array when it is simpler and independent; normalize for shared identity and merge needs.
+6. **Mistake:** A ViewModel is the database schema. **Correction:** A ViewModel is presentation data derived from domain values.
+7. **Mistake:** A passing unit test proves production concurrency safety. **Correction:** Test the real backend's version and conflict contracts.
+
+### 10.10 Practice and assessment questions
+
+Try these without opening the code first:
+
+1. Explain why TypeScript alone cannot validate an API response.
+2. Trace a task response from HTTP JSON to TaskBoard.
+3. Why does `task.dto.ts` exist if its fields currently match `Task`?
+4. Given `[t1, t2]` and `[t2, t3]`, write the normalized IDs and explain which `t2` wins.
+5. If version 8 arrives before version 6, which should be retained? What if no versions exist?
+6. Distinguish a DTO, domain model and ViewModel with one TaskSpace example.
+7. Explain why TaskSpace keeps TanStack Query rather than duplicating tasks in Zustand.
+8. Design an expand–migrate–contract strategy if the API renames `title` to `task_name`.
+9. Describe the complexity of building a normalized collection from 50,000 tasks.
+10. Explain what would still be needed to support multiple users safely.
+
+**Assessment status:** Pending. Merging code and passing CI demonstrate implementation progress, not that every topic has been independently mastered.
+
+### 10.11 Quick revision sheet
+
+- **Entity:** Has a stable identity, such as Task ID.
+- **DTO:** Data transfer shape from an external boundary.
+- **Domain:** Application-level business representation.
+- **ViewModel:** UI-ready representation derived from domain data.
+- **Zod:** Runtime parsing/validation for unknown input.
+- **Normalization:** Keep unique entities by ID and ordering separately.
+- **Selector:** Derive the records or values a consumer needs.
+- **Deduplication:** Remove repeated IDs, but do not assume freshness.
+- **Version:** Server-defined ordering of entity changes.
+- **Contract migration:** Support old and new formats during a safe transition.
+
+**TaskSpace source:** [Pillar 4 merged PR](https://github.com/NitinBharti007/taskspace/pull/5). Review the five new model files and three updated integration files while studying this section.

@@ -790,7 +790,7 @@ Try these without opening the code first:
 9. Describe the complexity of building a normalized collection from 50,000 tasks.
 10. Explain what would still be needed to support multiple users safely.
 
-**Assessment status:** Pending. Merging code and passing CI demonstrate implementation progress, not that every topic has been independently mastered.
+**Assessment status:** Combined assessment Section C passed (10/10, 28 December 2026). Merging code and passing CI demonstrate implementation progress; advanced backend-version and contract-evolution exercises are still pending.
 
 ### 10.11 Quick revision sheet
 

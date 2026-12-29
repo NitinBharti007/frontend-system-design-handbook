@@ -1,10 +1,10 @@
 # 05 — API and Networking Engineering
 
-**Pillar 5 · Balanced Fast Track study notes · 29 December 2026**
+**Pillar 5 · Study notes**
 
-> **Learning status:** All twelve lessons studied; final assessment **28/30** (Security 9.5/10, Caching 9.5/10, Reliability 9/10). TaskSpace frontend API integration was merged in [PR #6](https://github.com/NitinBharti007/taskspace/pull/6) and [PR #7](https://github.com/NitinBharti007/taskspace/pull/7), both after successful GitHub Quality Checks. These checks do not prove that a production backend, authentication, idempotency store or multi-user concurrency control exists.
+> **Start here:** An API connects the browser to data and operations owned by a server. This chapter explains how requests work, why failures happen, and how to design reliable frontend communication. Each topic includes its purpose, an example, implementation considerations, trade-offs, and mistakes to avoid.
 
-## What you will learn
+## What this chapter covers
 
 1. HTTP, browser networking and request lifecycles.
 2. Methods, status codes, headers and REST resource contracts.
@@ -273,7 +273,7 @@ useQuery({
 
 **Invalidation:** After a task changes, invalidate its project task list. If dashboard summaries have separate keys, invalidate those too; invalidating `["tasks", projectId]` does not automatically invalidate `["dashboard", projectId]`.
 
-**Actual TaskSpace:** PR #6 added the 30-second stale time, five-minute garbage collection time, bounded transient GET retries and abortable fetch. TaskSpace's API GET response currently uses `Cache-Control: no-store`; this does not disable TanStack Query's in-memory application cache.
+**Actual TaskSpace:** The query hook uses a 30-second stale time, five-minute garbage collection time, bounded transient GET retries and abortable fetch. TaskSpace's API GET response currently uses `Cache-Control: no-store`; this does not disable TanStack Query's in-memory application cache.
 
 ## 11. Reliability, optimistic UI and observability
 
@@ -298,13 +298,13 @@ sequenceDiagram
   end
 ```
 
-A whole-list rollback can erase a second, successful change. PR #7 replaced this with a per-task rollback and applies the server-returned status after success. It also avoids refetching over another pending project status mutation.
+A whole-list rollback can erase a second, successful change. The TaskSpace implementation uses a per-task rollback and applies the server-returned status after success. It also avoids refetching over another pending project status mutation.
 
 **Important boundary:** The current task board disables status controls while a mutation is pending. Its frontend rollback logic does **not** solve overlapping writes to the same task across tabs or users. That requires server-side versions/conflict resolution.
 
 **Observability:** Track API latency (p50/p95/p99), error rate, retries, cancellations, timeouts, rate limiting, duplicate-operation prevention and user-visible failure rate. For example, if 5 of 1,000 requests fail, request error rate is `5 / 1000 × 100 = 0.5%`. This is an example calculation, not a measured TaskSpace SLI. Avoid logging passwords, session tokens or sensitive task content.
 
-## 12. TaskSpace practical integration and review
+## 12. TaskSpace implementation: connecting the concepts
 
 ### Architecture and state ownership
 
@@ -331,12 +331,12 @@ flowchart LR
 | Server-enforced entity versions | Repository and PATCH API | No |
 | Server-side search/pagination | Task list API | No |
 
-**Verified implementation evidence:**
+**Implementation references:**
 - [PR #6 — safer task API reads, retries and cache policy](https://github.com/NitinBharti007/taskspace/pull/6)
 - [PR #7 — isolated optimistic rollback and mutation errors](https://github.com/NitinBharti007/taskspace/pull/7)
 - [TaskSpace reliability implementation notes](https://github.com/NitinBharti007/taskspace/blob/main/docs/pillar-5-api-reliability.md)
 
-Both PRs passed their GitHub Quality Checks before merging. CI verifies the configured checks; it is not a substitute for end-to-end production behavior or security review.
+The implementation is a learning-oriented frontend integration. Automated checks do not replace end-to-end production behavior or security review.
 
 ### Worked scenario: a lost create-task response
 
@@ -378,7 +378,7 @@ The existing board serializes status edits through a shared pending control, but
 7. **“CORS protects my private task data.”** No; backend authentication and authorization are essential.
 8. **“30-second staleTime means the cache is deleted after 30 seconds.”** No; staleTime and gcTime serve different purposes.
 
-## Interview questions and concise answers
+## Design discussion: questions and answers
 
 **Q1. Why does `fetch` need an `ok` check?** HTTP 4xx/5xx responses resolve normally; network failures usually reject.
 
@@ -396,17 +396,200 @@ The existing board serializes status edits through a shared pending control, but
 
 **Q8. Why not rollback a whole list?** It can undo unrelated successful optimistic mutations.
 
-## Final assessment record
 
-**A — Security: 9.5/10.** Correct auth, cookies, status codes and project checks. Improvement: enforce operation-specific permissions, not membership alone.
+## 13. HTTP headers, credentials, content negotiation and conditional requests
 
-**B — Caching: 9.5/10.** Correct query keys, freshness and invalidation. Improvement: invalidate independently keyed dashboard summaries as well as task lists.
+Headers are metadata about a request or response. The request URL identifies a resource, while headers can describe the expected response format, credentials, caching preferences and tracing information.
 
-**C — Reliability: 9/10.** Correct idempotency, retry and versioning concepts. Improvement: avoid unconditional POST retries and match optimistic updates to the actual cache shape.
+| Header | Direction | What it does |
+| --- | --- | --- |
+| `Accept: application/json` | Request | Says the client wants JSON |
+| `Content-Type: application/json` | Request/response | Describes the body format |
+| `Authorization: Bearer ...` | Request | Carries an access credential when that auth model is used |
+| `Cookie` / `Set-Cookie` | Request/response | Carries or sets cookies |
+| `Cache-Control` | Both | Defines cache policy |
+| `ETag` | Response | Identifies a representation version |
+| `If-None-Match` | Request | Enables conditional GET |
+| `If-Match` | Request | Enables conditional updates |
+| `Retry-After` | Response | Advises when a client may retry |
+| `X-Request-ID` | Both, by convention | Helps correlate logs across services |
 
-**Total: 28/30 (93.3%).** Pillar 5 learning and current frontend practical integration are complete; advanced backend security, transactional idempotency and version conflict enforcement remain future implementation work.
+### Conditional GET: avoid downloading unchanged data
 
-## One-page revision sheet
+Suppose a public task template has ETag `"template-v4"`. The browser can send `If-None-Match: "template-v4"`. If the representation is unchanged, the server returns **304 Not Modified** with no new body. The browser reuses its stored representation.
+
+This differs from TanStack Query's in-memory freshness rules. A query library can decide whether to ask the server at all; an ETag can reduce transfer cost *when it does ask*. Private user-specific responses require careful cache partitioning.
+
+### Conditional PATCH: protect against lost updates
+
+A client reads task version `"v7"` and sends:
+
+```http
+PATCH /api/projects/p1/tasks/t1
+If-Match: "v7"
+Content-Type: application/json
+
+{"status":"done"}
+```
+
+The server updates only if the current version matches. Otherwise it can return **412 Precondition Failed**. This prevents a stale editor from silently replacing another person's newer change. A `409 Conflict` with an explicit version in the JSON body is another contract design; choose one convention and document it.
+
+**Trade-off:** ETags require the backend to generate stable validators and honor preconditions atomically. A frontend cannot provide concurrency control merely by adding the header.
+
+## 14. Request scheduling, concurrency and cancellation in detail
+
+Browsers often make several requests while rendering one screen: project metadata, task list, notifications and user preferences. The order of these requests can materially affect the user experience.
+
+### Sequential versus concurrent requests
+
+```ts
+// Sequential: total wait is roughly the sum of independent latencies.
+const project = await getProject(projectId);
+const tasks = await getTasks(projectId);
+const summary = await getSummary(projectId);
+
+// Concurrent: total wait is closer to the slowest request.
+const [project, tasks, summary] = await Promise.all([
+  getProject(projectId),
+  getTasks(projectId),
+  getSummary(projectId),
+]);
+```
+
+If each request takes 200 ms, the sequential path can take roughly **600 ms**, while the concurrent path can take roughly **200 ms** before rendering overhead. Real-world numbers depend on network scheduling and server contention. Use `Promise.allSettled` when partial results are useful and one failure should not hide all successes.
+
+### Debounce and throttle solve different problems
+
+- **Debounce:** Wait for a quiet period before acting. Search-as-you-type is a good example. Typing six characters quickly can produce one request instead of six.
+- **Throttle:** Limit how often an action occurs during continuous input. Scroll position or resize reporting is a common example.
+- **Cancellation:** Abort a request that no longer matters.
+- **Deduplication:** Share one in-flight request between consumers with the same query key, where supported.
+
+Debouncing is a traffic optimization, not a stale-response guarantee. Keep the query key tied to the actual parameters and use cancellation or response ownership to avoid stale UI.
+
+### Abortable request with timeout
+
+```ts
+async function loadWithTimeout(url: string, timeoutMs = 5_000) {
+  const signal = AbortSignal.timeout(timeoutMs);
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json() as Promise<unknown>;
+}
+```
+
+A timeout is a client-side waiting budget. On an HTTP write, the server may still commit even after the client stops waiting. Do not treat timeout as evidence that a mutation failed to execute.
+
+## 15. Rate limits, partial failures and graceful degradation
+
+A rate limit protects a service from excessive traffic. The server may return `429 Too Many Requests` and a `Retry-After` header. The client should respect that delay, show a useful message, and avoid aggressive immediate retries.
+
+Imagine TaskSpace loads the task board and an optional activity feed. If the feed fails, the task board can still work. If the task list fails, the primary screen cannot show current data. These are different **failure criticalities**.
+
+| Failure | Suggested behavior | Why |
+| --- | --- | --- |
+| Optional activity feed unavailable | Keep task board usable; show a small warning | Preserve core workflow |
+| Task list GET returns 503 | Show cached tasks if appropriate, plus retry state | Avoid a blank screen when data is available |
+| Create task POST times out | Explain uncertainty; reconcile before retry | Avoid duplicates |
+| Status update rejected | Restore affected optimistic status; explain failure | Prevent false success |
+| Authentication expired | Prompt reauthentication; do not loop retries | Retry cannot repair missing credentials |
+| 429 with Retry-After | Wait or allow later manual retry | Respect server protection |
+
+A **circuit breaker** temporarily stops requests to an unhealthy dependency after repeated failures and allows limited probes later. It is more common in service-to-service systems than a small frontend. For TaskSpace's current scale, bounded retries, user-visible errors and monitoring are simpler. Do not add circuit-breaker complexity without evidence it solves a real problem.
+
+## 16. Designing API errors as a product contract
+
+Errors are part of the API, not an afterthought. A useful contract distinguishes what happened, whether retrying makes sense, and what the user should do next.
+
+```ts
+type ApiProblem =
+  | { code: "VALIDATION_ERROR"; message: string; field?: string }
+  | { code: "NOT_AUTHENTICATED"; message: string }
+  | { code: "FORBIDDEN"; message: string }
+  | { code: "VERSION_CONFLICT"; message: string; currentVersion: number }
+  | { code: "RATE_LIMITED"; message: string; retryAfterSeconds?: number }
+  | { code: "INTERNAL_ERROR"; message: string; requestId: string };
+```
+
+This is a **proposed future contract**, not the current TaskSpace response shape.
+
+**Why not display only `error.message`?** A server message may be too technical, unsafe to expose, or impossible for a user to act on. A frontend can map stable error codes to safe explanations while retaining a request ID for support.
+
+**Avoid:** Returning `200 OK` with `{ success: false }` for every failure. This undermines HTTP semantics, monitoring and generic tooling. Also avoid treating a validation failure as a network outage: the recovery action is different.
+
+## 17. Testing networking behavior without depending on the internet
+
+A good API client test controls the response rather than relying on a live server. Test both success and failure branches, including malformed JSON, cancellation and unknown outcomes.
+
+```ts
+import { afterEach, expect, it, vi } from "vitest";
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("sends an AbortSignal to fetch", async () => {
+  const controller = new AbortController();
+  const fetchMock = vi.fn().mockResolvedValue(
+    new Response(JSON.stringify([]), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+
+  const response = await fetch("/api/tasks", { signal: controller.signal });
+  expect(response.ok).toBe(true);
+  expect(fetchMock).toHaveBeenCalledWith(
+    "/api/tasks",
+    { signal: controller.signal },
+  );
+});
+```
+
+This example checks signal forwarding; it does not prove that the browser canceled real network I/O. For cancellation behavior, use a controllable promise or integration test.
+
+**Test matrix:**
+
+| Scenario | What to assert |
+| --- | --- |
+| 200 with valid JSON | Parsed data is returned |
+| 201 after POST | New resource is shown once |
+| 400 or 422 | Validation message appears; no automatic retry |
+| 401/403 | Auth or permission recovery appears |
+| 404 | Missing-resource state appears |
+| 409/412 | Conflict is surfaced; stale data not silently accepted |
+| 429/503 | Bounded retry or actionable error |
+| Invalid JSON | Boundary validation fails predictably |
+| Abort | Obsolete request does not update current UI |
+| Lost POST response | UI does not blindly duplicate creation |
+| Optimistic PATCH fails | Only affected entity rolls back |
+| Two mutations overlap | Successful unrelated change survives |
+
+**Testing layers:** Unit tests cover pure retry decisions and cache helpers. Component tests cover loading/error/rollback UI. Route integration tests cover request validation and HTTP status mapping. End-to-end tests cover user flows, while backend transaction tests are required to verify durable idempotency and version checks.
+
+## 18. Putting the complete API design together
+
+Consider the task status workflow:
+
+```mermaid
+flowchart TD
+  A[User selects Done] --> B[Optimistically update task in query cache]
+  B --> C[Send PATCH request]
+  C --> D{HTTP response}
+  D -- Success --> E[Apply authoritative server task]
+  D -- Rejected --> F[Restore only this task]
+  D -- Network outcome unknown --> G[Show uncertainty and refetch]
+  E --> H[Invalidate relevant query families]
+  F --> H
+  G --> H
+  H --> I[UI reflects confirmed server state]
+```
+
+The design separates three concerns: **user experience** (fast feedback), **network correctness** (typed response, error and cancellation handling) and **server authority** (validation, permissions, atomic writes). Frontend optimizations cannot replace backend guarantees.
+
+For a larger production TaskSpace, the natural next evolution is an authenticated database-backed API with role-aware resource checks, atomic idempotency, conditional versions, cursor pagination and observability. The existing local repository remains appropriate for learning client-side API architecture, not for claiming those guarantees.
+
+
+## 19. Quick reference
 
 - HTTP = method, URL, headers, optional body → status, headers, optional body.
 - GET safe/idempotent; POST not inherently retry-safe.
@@ -423,4 +606,4 @@ The existing board serializes status edits through a shared pending control, but
 - Use version checks for concurrent edits; use scoped optimistic rollback.
 - Measure latency, errors, retries and user-visible failures.
 
-**Next:** [Pillar 6 — Component Architecture and UI Engineering](../06-component-architecture-and-ui/notes.md). Continue Balanced Fast Track: grouped lessons, TaskSpace component exercises and one final assessment.
+[Next: Pillar 6 — Component Architecture and UI Engineering](../06-component-architecture-and-ui/notes.md). Continue Balanced Fast Track: grouped lessons, TaskSpace component exercises and one final assessment.

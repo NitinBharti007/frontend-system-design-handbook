@@ -589,7 +589,7 @@ The design separates three concerns: **user experience** (fast feedback), **netw
 For a larger production TaskSpace, the natural next evolution is an authenticated database-backed API with role-aware resource checks, atomic idempotency, conditional versions, cursor pagination and observability. The existing local repository remains appropriate for learning client-side API architecture, not for claiming those guarantees.
 
 
-## Quick reference
+## 19. Quick reference
 
 - HTTP = method, URL, headers, optional body → status, headers, optional body.
 - GET safe/idempotent; POST not inherently retry-safe.

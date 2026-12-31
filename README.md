@@ -11,7 +11,7 @@ A focused reference for frontend system design, organized into twelve pillars. E
 | 03 | [State Management and Data Flow](pillars/03-state-management-and-data-flow/notes.md) | **Complete** |
 | 04 | [Data Modeling and Contracts](pillars/04-data-modeling-and-contracts/notes.md) | **Complete** |
 | 05 | [API and Networking Engineering](pillars/05-api-and-networking/notes.md) | **Complete** |
-| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/notes.md) | **Not complete** |
+| 06 | [Component Architecture and UI Engineering](pillars/06-component-architecture-and-ui/notes.md) | **Complete** |
 | 07 | [Browser and Rendering Architecture](pillars/07-browser-and-rendering/notes.md) | **Not complete** |
 | 08 | [Performance, Caching and Scalability](pillars/08-performance-caching-and-scalability/notes.md) | **Not complete** |
 | 09 | [Security, Authentication and Authorization](pillars/09-security-authentication-authorization/notes.md) | **Not complete** |
